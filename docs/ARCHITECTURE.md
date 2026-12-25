@@ -73,6 +73,7 @@ everything, so no dictionary reaches the browser.
 | `npm run test:unit`  | `tests/unit/*.test.ts`, code without a browser, with `node:test` |
 | `npm run check:site` | `scripts/check-site.mjs` over every page in `dist/`              |
 | `npm run test:e2e`   | `tests/*.spec.ts`, the site in five browsers, with Playwright    |
+| `npm run test:look`  | `tests/look.spec.ts`, every page looks as before the change      |
 
 Playwright builds the site and serves it with the headers from `vercel.json`.
 The tests see what a visitor gets, including a script that the
@@ -84,6 +85,7 @@ Everything below runs in GitHub Actions without a person.
 
 1. **`ci.yml`** checks each pull request: format, lint, types, unit tests, build,
    `check:site`, new dependencies with a known vulnerability, and the browsers.
+   An update from Dependabot must also leave the look of every page as it is.
    The last job, **`CI`**, passes only if all the others did.
 2. **`dependabot.yml`** opens pull requests with updates every Monday, and with
    security updates at once. A weekly update must be a week old.

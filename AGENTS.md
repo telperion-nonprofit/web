@@ -9,7 +9,8 @@ green, so a fault that CI does not see reaches the visitors.
 ## Work
 
 1. **Keep the look.** A larger change of the design needs the owner's approval
-   first. An update of a dependency never changes how the site looks.
+   first. An update of a dependency never changes how the site looks, CI
+   compares pictures of every page.
 2. **Test what you add or repair.** The test must fail without your change.
 3. **Do not weaken a gate to pass it.** Do not skip or delete a test, loosen a
    lint or type rule, or use `--force`. Repair the cause.
@@ -54,4 +55,5 @@ npm run test:e2e -- --project=chromium --project="Mobile Chrome"
 ```
 
 After a change of a page, look at a screenshot of it on a computer and on a
-phone, in both languages.
+phone, in both languages. After a cleanup that nobody should see, run
+`npm run test:look`, the top of `tests/look.spec.ts` says how.

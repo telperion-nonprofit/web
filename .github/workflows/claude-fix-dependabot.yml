@@ -52,6 +52,13 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
+      # `npm run test:look` compares the update with it.
+      - name: Take the site before the update
+        run: |
+          git fetch --depth 1 origin main
+          git worktree add ../before FETCH_HEAD
+          npm ci --prefix ../before
+
       - name: Save the failed CI log
         env:
           GH_TOKEN: ${{ github.token }}
@@ -77,7 +84,7 @@ jobs:
             - Log of the failed steps: ${{ runner.temp }}/ci-failure.log. It is long, so search it rather than reading it whole.
             - What CI runs: .github/workflows/ci.yml. Follow AGENTS.md.
 
-            1. Reproduce: `npm ci`, then the npm script(s) that failed. For a failed E2E project, install only its browser (`npx playwright install --with-deps <browser>`) and run `npx playwright test --project="<project>"`.
+            1. Reproduce: `npm ci`, then the npm script(s) that failed. For a failed E2E project, install only its browser (`npx playwright install --with-deps <browser>`) and run `npx playwright test --project="<project>"`. If the site no longer looks the same, install chromium and run `npm run test:look`: ../before holds the site before the update, and test-results/ gets a picture of each difference.
             2. Adapt the code, config or tests to the new version, using the package's changelog or migration guide. If the new version needs companion packages bumped too, update them with npm so package-lock.json stays consistent.
             3. Re-run everything that failed, plus `npm run format:check`, until it passes.
             4. Commit (`fix(deps): adapt to <package> <version>`) and `git push origin HEAD`. Never force-push.

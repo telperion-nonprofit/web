@@ -1,14 +1,10 @@
 import { test, expect } from "@playwright/test";
+import { pagesOf } from "./pages";
 
-const SITE = "https://www.telperion.cz";
-
-for (const { name, belongs } of [
-  { name: "Czech", belongs: (path: string) => !/^\/en\b/.test(path) },
-  { name: "English", belongs: (path: string) => /^\/en\b/.test(path) },
-]) {
+for (const language of ["Czech", "English"] as const) {
   // The tests run with the headers from vercel.json. A script or a style that
   // the Content-Security-Policy blocks ends up in the console as an error.
-  test(`every ${name} page works under the production headers`, async ({
+  test(`every ${language} page works under the production headers`, async ({
     page,
     request,
   }) => {
@@ -26,14 +22,7 @@ for (const { name, belongs } of [
       route.fulfill({ contentType: "text/javascript", body: "" }),
     );
 
-    const sitemap = await (await request.get("/sitemap-0.xml")).text();
-    const paths = Array.from(
-      sitemap.matchAll(/<loc>(.+?)<\/loc>/g),
-      ([, url]) => url.replace(SITE, ""),
-    ).filter(belongs);
-    expect(paths.length).toBeGreaterThan(15);
-
-    for (const path of paths) {
+    for (const path of await pagesOf(language, request)) {
       const response = (await page.goto(path))!;
       expect(response.status(), path).toBe(200);
       expect(response.headers()["content-security-policy"]).toBeTruthy();

@@ -16,6 +16,7 @@
     "test:ui": "playwright test --ui",
     "test:unit": "tsx --test 'tests/unit/**/*.test.ts'",
     "test:e2e": "playwright test",
+    "test:look": "BEFORE=../before playwright test look --project=chromium --project=\"Mobile Chrome\"",
     "typecheck": "astro check",
     "lint": "eslint .",
     "format": "prettier --write .",

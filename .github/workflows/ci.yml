@@ -104,12 +104,47 @@ jobs:
           path: playwright-report/
           retention-days: 14
 
+  look:
+    name: The site looks the same
+    # A person may change the look, an update must not.
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: static
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The merge of the update into main, and main without the update.
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Take the site before the update
+        run: |
+          git worktree add ../before HEAD^1
+          npm ci --prefix ../before
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: Compare pictures of every page
+        run: npm run test:look
+      - name: Keep the report of a failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-look
+          path: playwright-report/
+          retention-days: 14
+
   # Single required check for branch protection and Dependabot auto-merge, so
   # the matrix can grow or shrink without reconfiguring the repository.
   ci:
     name: CI
     if: always()
-    needs: [static, dependencies, e2e]
+    needs: [static, dependencies, e2e, look]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
