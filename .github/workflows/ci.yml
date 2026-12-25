@@ -65,7 +65,9 @@ jobs:
   e2e:
     name: E2E (${{ matrix.project }})
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # The server of Ubuntu is slow at times: in December 2026 one job waited 21
+    # minutes for the libraries of a browser, which take 30 seconds otherwise.
+    timeout-minutes: 60
     needs: static
     strategy:
       fail-fast: false
@@ -109,7 +111,7 @@ jobs:
     # A person may change the look, an update must not.
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60 # see e2e
     needs: static
     steps:
       - uses: actions/checkout@v7
