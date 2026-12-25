@@ -54,12 +54,6 @@ const pages = [
 ];
 
 test.describe("Contacts page team members", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => {
-      window.sessionStorage.setItem("climateFreskModalSeen", "true");
-    });
-  });
-
   for (const { path, leadershipTitle, membersTitle } of pages) {
     test(`should list leadership and members separately on ${path}`, async ({
       page,

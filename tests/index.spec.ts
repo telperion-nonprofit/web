@@ -4,7 +4,7 @@ test.describe("Home Page", () => {
   test("should load and display core content", async ({ page }) => {
     await page.goto("/");
 
-    await expect(page).toHaveTitle(/Domů | Telperion/);
+    await expect(page).toHaveTitle("Telperion | Mladí učí o klimatu");
 
     const heading = page.getByRole("heading", { level: 1 });
     await expect(heading).toHaveText(/Mladí učí o klimatu/);
@@ -30,11 +30,16 @@ test.describe("Home Page", () => {
     });
     await expect(whySectionHeading).toBeVisible();
 
-    const cards = page.locator(".grid > div");
-    await expect(cards).toHaveCount(6);
-
-    await expect(page.getByText("Rovnocenný přístup")).toBeVisible();
-    await expect(page.getByText("Ověřené informace")).toBeVisible();
-    await expect(page.getByText("Interaktivita")).toBeVisible();
+    for (const name of [
+      "Rovnocenný přístup",
+      "Ověřené informace",
+      "Interaktivita",
+    ]) {
+      const card = page.locator(".glass-card", {
+        has: page.getByRole("heading", { name, level: 3 }),
+      });
+      await expect(card).toBeVisible();
+      await expect(card.locator("svg")).toBeVisible();
+    }
   });
 });

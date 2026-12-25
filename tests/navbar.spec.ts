@@ -2,10 +2,6 @@ import { test, expect } from "@playwright/test";
 
 test.describe("Navbar Component", () => {
   test.beforeEach(async ({ page }) => {
-    // Avoid global promo modal interception by setting sessionStorage state before navigation
-    await page.addInitScript(() => {
-      window.sessionStorage.setItem("climateFreskModalSeen", "true");
-    });
     await page.goto("/");
   });
 

@@ -1,12 +1,6 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Social links page", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => {
-      window.sessionStorage.setItem("climateFreskModalSeen", "true");
-    });
-  });
-
   test("is linked from the Czech desktop navbar", async ({
     page,
     isMobile,
