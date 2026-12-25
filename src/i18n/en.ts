@@ -4,7 +4,7 @@ import type { Dictionary } from "./cs";
 export const en: Dictionary = {
   // Shared <head> metadata
   "meta.description":
-    "Young people teach about climate. Educational programs for schools and the public.",
+    "Climate education programs for schools, the public and businesses throughout the Czech Republic. We teach as peers, through games, discussion and verified facts.",
 
   // Navigation
   "nav.articles": "Articles",
@@ -12,6 +12,7 @@ export const en: Dictionary = {
   "nav.button.donate": "Donate",
   "nav.contact": "Contact",
   "nav.home": "Home",
+  "nav.menu": "Open menu",
   "nav.podcast": "Podcast",
   "nav.programs": "Workshops",
   "nav.programs_other": "Other workshops",
@@ -52,7 +53,6 @@ export const en: Dictionary = {
   "donation_modal.copy_account": "Copy Account Number",
   "donation_modal.description":
     "Your support helps us continue educating about climate. Thank you!",
-  "donation_modal.iban": "CZ9620100000002102801318",
   "donation_modal.qr_msg": "Donation - Telperion",
   "donation_modal.title": "Support Us",
   "donation_modal.transparent_account_link": "View Transparent Account",
@@ -61,12 +61,11 @@ export const en: Dictionary = {
   "lightbox.label": "Photo lightbox",
 
   // Home page
-  "home.page_title": "Home",
+  "home.page_title": "Young people teach about climate",
   "home.hero.badge": "Become a leader of the climate movement in Czechia!",
   "home.hero.button_programs": "School workshops",
-  "home.hero.button_team": "Our team",
   "home.hero.description":
-    "We inform about enviroment and teach sustainable living to the young generation.",
+    "We inform about the environment and teach sustainable living to the young generation.",
   "home.hero.title_highlight": "climate",
   "home.hero.title_main": "Young people teach about",
   "home.map.description":
@@ -82,6 +81,8 @@ export const en: Dictionary = {
   "home.map.title_main": "Where have we already",
   "home.map.iframe_title": "Telperion map - Where we work",
   "home.gallery.jakub_alt": "Jakub presenting",
+  "home.gallery.teamwork_alt":
+    "An instructor and participants with Climate Fresk cards",
   "home.features.card1.text":
     "We are students, just like our audience. We don't lecture from a position of authority, but discuss as peers. We break down barriers and stage fright.",
   "home.features.card1.title": "Equal approach",
@@ -110,28 +111,6 @@ export const en: Dictionary = {
   "home.reviews.title_highlight": "say about us?",
   "home.reviews.subtitle":
     "Feedback from participants and partners of our programs is important to us.",
-  "home.fresk_modal.title": "Climate Fresk Workshop",
-  "home.fresk_modal.date": "April 9, 2026",
-  "home.fresk_modal.time": "15:00 - 19:00",
-  "home.fresk_modal.location": "Kumst, Brno",
-  "home.fresk_modal.price": "Free entry",
-  "home.fresk_modal.p1_strong":
-    "The biggest Climate Fresk in Czechia is back and after a year we are going to Brno.",
-  "home.fresk_modal.p1_rest":
-    "Become a part of this event, learn something new and meet people with the same interests!",
-  "home.fresk_modal.p2": "You can look forward to:",
-  "home.fresk_modal.li1":
-    "Climate Fresk workshop based on scientifically proven IPCC data",
-  "home.fresk_modal.li2":
-    "Team collaboration with 42 cards revealing the causes and consequences of climate change",
-  "home.fresk_modal.li3":
-    "Inspiration on how to get involved in solutions and meeting like-minded people",
-  "home.fresk_modal.li4": "Expertise of professionals and light refreshments",
-  "home.fresk_modal.p3_strong": "You don't need anything with you",
-  "home.fresk_modal.p3_rest":
-    ", just a desire to get involved. The workshop is free and participants will receive a certificate of completion of Climate Fresk. 11 spots left!",
-  "home.fresk_modal.btn_register": "Register",
-  "home.fresk_modal.btn_close": "Close",
 
   // Programs: for schools
   "schools.badge": "For elementary and secondary schools",
@@ -151,8 +130,7 @@ export const en: Dictionary = {
     "We systematically evaluate the program using sociological analysis. We monitor how participants understood the topics and how their attitudes changed. We want students to leave knowing that their actions have meaning.",
   "schools.climate_days.subtitle": "Our flagship two-day program",
   "schools.climate_days.tag_duration": "2 days (12 teaching hours)",
-  "schools.climate_days.tag_level":
-    "Secondary school (grades 5-9) and lower secondary school",
+  "schools.climate_days.tag_level": "Lower secondary school (grades 6–9)",
   "schools.climate_days.tag_participants": "Up to 80 participants",
   "schools.climate_days.title": "Climate Days",
   "schools.other_formats.fresk.description":
@@ -160,7 +138,7 @@ export const en: Dictionary = {
   "schools.other_formats.fresk.duration": "120 minutes",
   "schools.other_formats.fresk.ideal": "Ideal for 3 teaching hours",
   "schools.other_formats.fresk.title": "Climate Fresk Junior",
-  "schools.page_title": "For schools",
+  "schools.page_title": "Climate workshops for schools",
   "schools.realizations.1": "Natural Science High School, Prague",
   "schools.realizations.2": "BIGY, České Budějovice",
   "schools.realizations.3": "St. Augustine School, Prague",
@@ -176,7 +154,7 @@ export const en: Dictionary = {
   "schools.realizations_title": "Where the program has already taken place",
   "schools.subtitle":
     "Comprehensive, interactive, and peer-to-peer programs that help students understand the bigger picture and find their own role in protecting nature.",
-  "schools.title_highlight": "benches",
+  "schools.title_highlight": "classrooms",
   "schools.title_main": "We bring climate to",
   "schools.other_formats.fresk.subtitle": "Interactive climate change workshop",
   "schools.other_formats.fresk.capacity": "Ideally for 1 class",
@@ -193,7 +171,7 @@ export const en: Dictionary = {
   "public.fresk.tag_capacity": "As agreed",
   "public.fresk.tag_duration": "3 hours",
   "public.fresk.title": "Climate Fresk for Public and Businesses",
-  "public.page_title": "For public and businesses",
+  "public.page_title": "Climate workshops for the public and businesses",
   "public.scouts.desc_p1":
     "Similar to Climate Days, we move from general knowledge to specific solutions appropriate to the age of the participants.",
   "public.scouts.desc_p2_scouts": "With Boy Scouts and Girl Scouts",
@@ -230,7 +208,7 @@ export const en: Dictionary = {
     "Martin is currently preparing a completely new format. Fast, punchy, and packed with information.",
   "other.klima.status": "You have something to look forward to soon!",
   "other.klima.title": "Program: Climate in a Nutshell",
-  "other.page_title": "Other workshops",
+  "other.page_title": "Other climate workshops",
   "other.subtitle":
     "We are constantly developing new formats and learning. Here you will find programs that we are currently preparing or launching.",
   "other.title_highlight": "workshops",
@@ -252,7 +230,7 @@ export const en: Dictionary = {
   "podcast.platform.youtube": "YouTube",
 
   // Articles
-  "articles.page_title": "Articles and Knowledge Base",
+  "articles.page_title": "Articles about climate",
   "articles.badge": "Our blog",
   "articles.title_main": "Articles and",
   "articles.title_highlight": "insights",

@@ -21,7 +21,7 @@ const realizace = [
 ];
 ---
 
-<Layout title={t("schools.page_title")}>
+<Layout title={t("schools.page_title")} description={t("schools.subtitle")}>
   <section class="pt-12 pb-8 text-center px-4 max-w-3xl mx-auto">
     <SectionBadge> {t("schools.badge")} </SectionBadge>
     <h1 class="text-4xl md:text-5xl font-serif font-bold text-brand-green mb-6">
@@ -73,23 +73,23 @@ const realizace = [
 
         <div class="bg-white/40 rounded-2xl p-6 md:p-8 space-y-6 shadow-sm border border-white/50">
           <div>
-            <h4 class="font-bold text-brand-green text-lg mb-2 flex items-center gap-2">
+            <h3 class="font-bold text-brand-green text-lg mb-2 flex items-center gap-2">
               <span class="bg-brand-green text-white w-6 h-6 flex items-center justify-center rounded-full text-sm">
                 1
               </span>
               {t("schools.climate_days.day1_title")}
-            </h4>
+            </h3>
             <p class="text-sm text-dark-green/80">
               {t("schools.climate_days.day1_desc")}
             </p>
           </div>
           <div>
-            <h4 class="font-bold text-brand-green text-lg mb-2 flex items-center gap-2">
+            <h3 class="font-bold text-brand-green text-lg mb-2 flex items-center gap-2">
               <span class="bg-brand-green text-white w-6 h-6 flex items-center justify-center rounded-full text-sm">
                 2
               </span>
               {t("schools.climate_days.day2_title")}
-            </h4>
+            </h3>
             <p class="text-sm text-dark-green/80">
               {t("schools.climate_days.day2_desc")}
             </p>
@@ -98,9 +98,9 @@ const realizace = [
       </div>
 
       <div class="mt-8">
-        <h4 class="text-sm uppercase tracking-wider font-bold text-dark-green/50 mb-4">
+        <h3 class="text-sm uppercase tracking-wider font-bold text-dark-green/50 mb-4">
           {t("schools.realizations_title")}
-        </h4>
+        </h3>
         <div class="flex flex-wrap gap-2">
           {realizace.map((skola) => (
             <span class="text-xs font-medium px-3 py-1.5 bg-brand-green/5 text-dark-green rounded-lg border border-brand-green/10">

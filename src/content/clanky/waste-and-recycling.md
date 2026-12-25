@@ -4,6 +4,7 @@ description: We live in the age of plastic. How should we manage waste today, ho
 pubDate: 2024-05-24
 author: Telperion
 lang: en
+translationOf: odpady-a-recyklace
 ---
 
 In the past, people could throw away every piece of garbage to the ground, because these things could biodegrade in nature. Today we are living in the plastic age and we can't do this anymore. So, how can we do this today? And what is the problem? This, and much more you will find out below.

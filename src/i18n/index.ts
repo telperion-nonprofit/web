@@ -59,8 +59,9 @@ const reverseRouteMap: Record<string, string> = Object.fromEntries(
 const routeMapEntries = Object.entries(routeMap);
 
 /**
- * Translates a path between Czech and English based on the routeMap.
- * Handles exact matches and sub-paths (e.g., articles/slug).
+ * Translates a path between Czech and English based on the routeMap. Below a
+ * mapped path the rest stays the same, which is wrong for an article: its slug
+ * differs per language, so articles pass their own `PageVersions`.
  */
 export function translatePath(path: string, toLang: Locale): string {
   const isEn = path === "/en" || path.startsWith("/en/");
@@ -92,4 +93,27 @@ export function translatePath(path: string, toLang: Locale): string {
   }
 
   return path.replace(/^\/en(?=\/|$)/, "") || "/";
+}
+
+/**
+ * Where a page lives in each language. A language without the page is missing,
+ * so that nothing links to an address that does not exist.
+ */
+export type PageVersions = Partial<Record<Locale, string>>;
+
+export function pageVersions(path: string): PageVersions {
+  return { cs: translatePath(path, "cs"), en: translatePath(path, "en") };
+}
+
+/**
+ * Address for the language menu: the same page in `lang` or, if there is none,
+ * the page one level above (the list of articles, the home page).
+ */
+export function languageLink(
+  path: string,
+  versions: PageVersions,
+  lang: Locale,
+): string {
+  const parent = path.slice(0, path.lastIndexOf("/")) || "/";
+  return versions[lang] ?? translatePath(parent, lang);
 }

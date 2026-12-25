@@ -4,6 +4,7 @@ description: We all use light, but we can also conserve it. That’s because lig
 pubDate: 2024-05-26
 author: Telperion
 lang: en
+translationOf: svetlo-a-jeho-dopad
 ---
 
 In order for light to create, some kind of energy is needed, mostly electric. Every one uses light but its also possible to save on electricity. Light can actually be harmful to people and also other animals. Why? How to use light properly?

@@ -1,9 +1,10 @@
 ---
 title: Forest ecosystem
-description: Forest is a huge organism where every species knows its role. However, we damage it and replace rainforests with palm oil plantations. Read about the importance of forests.
+description: A forest is a huge organism in which everyone has a role. Yet we destroy it and replace rainforests with palm plantations. Read why forests matter.
 pubDate: 2024-05-22
 author: Telperion
 lang: en
+translationOf: lesni-ekosystem
 ---
 
 Forest is a huge organism consisting of many different animals, plants, fungi, lichen and more. This system is balanced and there are various symbiotic and parasitic relations. It's also very fragile and any intervention might cause catastrophic impact for the forest. It's a cycle of life where every species has its role, and when it succeeds, it makes room to another one.

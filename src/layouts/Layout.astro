@@ -5,121 +5,119 @@ import "@fontsource-variable/manrope";
 import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/playfair-display/wght-italic.css";
 import "../styles/global.css";
-import { Image } from "astro:assets";
-import leaves from "../assets/leaves.svg";
+import { getImage, Image } from "astro:assets";
+import leaves from "../assets/leaves.webp";
+import teamPhoto from "../assets/team.jpg";
 
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
-import Modal from "../components/Modal.astro";
+import ContactModal from "../components/ContactModal.astro";
 import DonationModal from "../components/DonationModal.astro";
 
+import { organization } from "../data/organization";
 import {
+  defaultLocale,
   getLangFromUrl,
   htmlLang,
+  locales,
+  pageVersions,
   translatePath,
   useTranslations,
-  type Locale,
+  type PageVersions,
 } from "../i18n";
 
 interface Props {
-  title?: string;
-  description?: string;
-  image?: string;
+  title: string;
+  description: string;
+  /** Where the page lives in each language, if its address is not in routeMap. */
+  versions?: PageVersions;
+  /** Address of a Markdown copy of the page, for AI agents. */
+  markdown?: string;
+  /** schema.org data for search engines. */
+  structuredData?: object;
+  /** For an error page: no search engine should show it. */
   noindex?: boolean;
 }
 
+const path = Astro.url.pathname;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const {
   title,
-  description = t("meta.description"),
-  image,
+  description,
   noindex = false,
+  versions = noindex ? {} : pageVersions(path),
+  markdown,
+  structuredData,
 } = Astro.props;
 
-// Create canonical URL without query parameters
-const canonicalUrl = new URL(
-  Astro.url.pathname,
-  Astro.site || "https://www.telperion.cz",
-);
-
-// Helper to create hreflang URLs
-const getHreflangUrl = (targetLang: Locale) => {
-  let currentPath = Astro.url.pathname;
-  if (
-    currentPath !== "/" &&
-    currentPath !== "/en/" &&
-    currentPath.endsWith("/")
-  ) {
-    currentPath = currentPath.slice(0, -1);
-  }
-
-  const newPath = translatePath(currentPath, targetLang);
-
-  return new URL(newPath, Astro.site || "https://www.telperion.cz").href;
-};
-
-// Use the base domain without language subdirectory for x-default
-const xDefaultUrl = getHreflangUrl("cs");
-const csUrl = getHreflangUrl("cs");
-const enUrl = getHreflangUrl("en");
-const includeAlternateLinks = !noindex;
+const absolute = (to: string) => new URL(to, Astro.site).href;
+const isHome = path === translatePath("/", lang);
+const fullTitle = isHome
+  ? `${organization.name} | ${title}`
+  : `${title} | ${organization.name}`;
+const preview = await getImage({
+  src: teamPhoto,
+  width: 1200,
+  height: 630,
+  fit: "cover",
+  format: "jpg",
+});
 ---
 
 <!doctype html>
 <html lang={htmlLang[lang]} class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <script is:inline>
-      // Temporary theme lockdown: Always Light Mode
-      document.documentElement.classList.remove("dark");
-    </script>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width" />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/png" href="/favicon.ico" />
-    <meta
-      property="og:title"
-      content={`${title || t("nav.home")} | Telperion`}
-    />
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <link rel="canonical" href={absolute(path)} />
+    )}
+    {locales.map(
+      (locale) =>
+        versions[locale] && (
+          <link
+            rel="alternate"
+            hreflang={locale}
+            href={absolute(versions[locale])}
+          />
+        ),
+    )}
+    {versions[defaultLocale] && (
+      <link
+        rel="alternate"
+        hreflang="x-default"
+        href={absolute(versions[defaultLocale])}
+      />
+    )}
+    {markdown && (
+      <link rel="alternate" type="text/markdown" href={absolute(markdown)} />
+    )}
+
+    <meta property="og:site_name" content={organization.name} />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalUrl.href} />
-    {image && (
-      <meta
-        property="og:image"
-        content={new URL(image, Astro.site || "https://www.telperion.cz").href}
+    <meta property="og:type" content={markdown ? "article" : "website"} />
+    <meta property="og:url" content={absolute(path)} />
+    <meta property="og:locale" content={lang === "cs" ? "cs_CZ" : "en_US"} />
+    <meta property="og:image" content={absolute(preview.src)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t("contacts.team_photo_alt")} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {structuredData && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")}
       />
     )}
-
-    <meta name="twitter:card" content="summary" />
-    <meta
-      name="twitter:title"
-      content={`${title || t("nav.home")} | Telperion`}
-    />
-    <meta name="twitter:description" content={description} />
-    {image && (
-      <meta
-        name="twitter:image"
-        content={new URL(image, Astro.site || "https://www.telperion.cz").href}
-      />
-    )}
-
-    <link rel="canonical" href={canonicalUrl.href} />
-    {includeAlternateLinks && (
-      <link rel="alternate" hreflang="cs" href={csUrl} />
-    )}
-    {includeAlternateLinks && (
-      <link rel="alternate" hreflang="en" href={enUrl} />
-    )}
-    {includeAlternateLinks && (
-      <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
-    )}
-
-    <title>
-      {title ? `${title} | Telperion` : "Telperion"}
-    </title>
   </head>
 
   <body class="bg-cream text-dark-green font-sans antialiased">
@@ -130,22 +128,21 @@ const includeAlternateLinks = !noindex;
           alt=""
           fetchpriority="high"
           loading="eager"
-          width={429}
-          height={317}
+          widths={[384, 768, 1152]}
+          sizes="(min-width: 768px) 384px, 256px"
         />
       </div>
       <div class="absolute bottom-0 left-0 rotate-180 w-64 md:w-96 opacity-90 pointer-events-none z-0">
         <Image
           src={leaves}
           alt=""
-          fetchpriority="high"
           loading="eager"
-          width={429}
-          height={317}
+          widths={[384, 768, 1152]}
+          sizes="(min-width: 768px) 384px, 256px"
         />
       </div>
 
-      <Navbar />
+      <Navbar versions={versions} />
 
       <main class="flex-grow flex flex-col relative z-10 pt-24 pb-0">
         <slot />
@@ -156,7 +153,7 @@ const includeAlternateLinks = !noindex;
       </div>
     </div>
 
-    <Modal />
+    <ContactModal />
     <DonationModal />
 
     {/* Must stay in <body>: these render custom elements, and a non-head element
@@ -164,5 +161,13 @@ const includeAlternateLinks = !noindex;
         the body where it no longer blocks the first paint (FOUC). */}
     <Analytics />
     <SpeedInsights />
+
+    <script>
+      // WebMCP, tools for an AI agent in the visitor's browser. Other browsers
+      // download nothing more than this check.
+      if ("toolManager" in window || "modelContext" in document) {
+        import("../scripts/webmcp");
+      }
+    </script>
   </body>
 </html>

@@ -1,9 +1,10 @@
 ---
 title: Our Czech forests
-description: Some great and magnificent forests are even in our country or - more precisely - once were. Can they be that way again? Yes, they can! Have a read about what is the issue with our forest and how to solve it.
+description: There are great and beautiful forests in our country too, or rather there used to be. Can they come back? Yes, they can! Read what is wrong with our forests and how to fix it.
 pubDate: 2024-05-20
 author: Telperion
 lang: en
+translationOf: ceske-lesy
 ---
 
 Some great forests are still out there in our country but less than before. Can they thrive again? Yes, they can! Since we took poor care for our forests, mainly for commercional reasons, a huge issue emerged. What is the issue? Why did it emerge? How can we solve this problem? You shall find out more below.

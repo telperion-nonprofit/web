@@ -1,5 +1,6 @@
+# Search engines and AI agents are welcome.
+# A short overview of the site for AI agents: https://www.telperion.cz/llms.txt
 User-agent: *
 Allow: /
-Disallow: /test/
 
 Sitemap: https://www.telperion.cz/sitemap-index.xml

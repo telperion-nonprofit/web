@@ -4,6 +4,7 @@ description: Our air is polluted by the burning of fossil fuels. How and in what
 pubDate: 2024-05-25
 author: Telperion
 lang: en
+translationOf: ovzdusi
 ---
 
 We can live on this planet because of the breathable atmosphere. Sadly, we pollute the air, through which we damage ourselves and other animals. Why? How to get out of this? You will find out below.

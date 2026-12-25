@@ -4,6 +4,7 @@ description: Climate change is one of the biggest challenges we face today. Read
 pubDate: 2024-05-30
 author: Jakub Nekvasil
 lang: en
+translationOf: zmena-klimatu
 ---
 
 Climate change is currently one of the biggest problems and consists of many of issues mentioned here. If not dealed with, humanity will face a great trouble in the future. In the following article, you will find much information, we will debunk many myths of climate change and introduce a plan on how to deal with this problem.

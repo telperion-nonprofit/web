@@ -2,7 +2,11 @@
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="Stránka nenalezena (404)" noindex={true}>
+<Layout
+  title="Stránka nenalezena (404)"
+  description="Stránka, kterou hledáte, tu bohužel není."
+  noindex
+>
   <section class="flex-grow flex flex-col items-center justify-center w-full">
     <div class="container mx-auto px-4 text-center max-w-2xl">
       <h1 class="text-4xl md:text-5xl font-serif font-bold text-brand-green/20 mb-4 select-none">

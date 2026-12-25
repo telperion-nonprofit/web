@@ -1,11 +1,9 @@
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-icon";
-import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
-import vercel from "@astrojs/vercel";
-
 import sentry from "@sentry/astro";
+import vercel from "./vercel.json" with { type: "json" };
 
 // Sentry reports only from Vercel deployments (production and previews), never
 // from `astro dev` or the CI test runs. SENTRY_ENABLED=true turns it on for a
@@ -17,28 +15,24 @@ const sentryEnabled =
 const sentryAuthToken = process.env.SENTRY_AUTH_TOKEN;
 const sentryRelease = process.env.VERCEL_GIT_COMMIT_SHA;
 
+// Vercel sends these headers in production. `astro preview` sends them too, so
+// the end-to-end tests notice when the Content-Security-Policy blocks something.
+const productionHeaders = Object.fromEntries(
+  vercel.headers[0].headers.map(({ key, value }) => [key, value]),
+);
+
 export default defineConfig({
   site: "https://www.telperion.cz",
-  adapter: vercel(),
-  i18n: {
-    defaultLocale: "cs",
-    locales: ["cs", "en"],
-    routing: {
-      prefixDefaultLocale: false,
-      strategy: "pathname",
-    },
-  },
+  // One address per page. The canonical link, the language links, the sitemap
+  // and every internal link leave the slash out, and vercel.json redirects the
+  // other form. A search engine takes two forms for two pages.
+  trailingSlash: "never",
+  i18n: { defaultLocale: "cs", locales: ["cs", "en"] },
+  server: ({ command }) =>
+    command === "preview" ? { headers: productionHeaders } : {},
   integrations: [
     icon(),
-    react(),
-    sitemap({
-      filter: (page) => {
-        const { pathname } = new URL(page);
-        return ![/^\/test(\/|$)/, /\/404\/?$/, /\/500\/?$/].some((pattern) =>
-          pattern.test(pathname),
-        );
-      },
-    }),
+    sitemap(),
     sentry({
       // Every page is prerendered, so there is no server runtime to monitor.
       enabled: { client: sentryEnabled, server: false },

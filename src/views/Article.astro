@@ -1,22 +1,41 @@
 ---
-import { render, type CollectionEntry } from "astro:content";
+import { render } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import { Icon } from "astro-icon/components";
+import { articlePath, type Article } from "../utils/articles";
 import { formatDate } from "../utils/date";
-import { getLangFromUrl, translatePath, useTranslations } from "../i18n";
+import { articleStructuredData } from "../utils/structured-data";
+import {
+  getLangFromUrl,
+  translatePath,
+  useTranslations,
+  type PageVersions,
+} from "../i18n";
 
 interface Props {
-  entry: CollectionEntry<"clanky">;
+  article: Article;
+  versions: PageVersions;
 }
 
-const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { article, versions } = Astro.props;
+const { title, description, pubDate, author } = article.data;
+const { Content } = await render(article);
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const path = articlePath(article);
 ---
 
-<Layout title={entry.data.title} description={entry.data.description}>
+<Layout
+  title={title}
+  description={description}
+  versions={versions}
+  markdown={`${path}.md`}
+  structuredData={articleStructuredData(Astro.site!, path, article, [
+    { name: t("nav.home"), path: translatePath("/", lang) },
+    { name: t("nav.articles"), path: translatePath("/clanky", lang) },
+  ])}
+>
   <article class="max-w-3xl mx-auto px-4 py-12 md:py-20">
     <div class="mb-8 text-center">
       <a
@@ -31,18 +50,18 @@ const t = useTranslations(lang);
       </a>
 
       <h1 class="text-4xl md:text-5xl font-serif font-bold text-brand-green mb-4">
-        {entry.data.title}
+        {title}
       </h1>
 
       <div class="flex items-center justify-center gap-4 text-dark-green/60 font-medium">
         <div class="flex items-center gap-2">
           <Icon name="mdi:calendar-blank" class="w-4 h-4" />
-          <time datetime={entry.data.pubDate.toISOString()}>
-            {formatDate(entry.data.pubDate, lang)}
+          <time datetime={pubDate.toISOString()}>
+            {formatDate(pubDate, lang)}
           </time>
         </div>
         <span class="w-1 h-1 rounded-full bg-dark-green/30"></span>
-        <span class="text-brand-green font-bold">{entry.data.author}</span>
+        <span class="text-brand-green font-bold">{author}</span>
       </div>
     </div>
 
