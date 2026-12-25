@@ -2,6 +2,11 @@
 
 Datum kontroly: 2026-07-04
 
+> Změny od kontroly (2026-12-25): eventový popup i jeho záznam v `sessionStorage`
+> jsou pryč a web už nic neukládá ani nečte v `localStorage`. `Modal.astro` se
+> jmenuje `ContactModal.astro`, `ThemeToggle.astro` a adaptér `@astrojs/vercel`
+> v repozitáři nejsou. Mapa nemá přístup k poloze návštěvníka.
+
 Tento report shrnuje technický sken repozitáře a navazující webové ověření
 zdrojů pro stránku ochrany osobních údajů. Není to advokátní stanovisko; je to
 pracovní compliance podklad k aktuálnímu stavu webu.

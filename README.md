@@ -10,48 +10,53 @@ Welcome to the web repository for **Telperion, z.s.** We inform about the enviro
 
 ## 📚 Documentation
 
-For detailed technical guidelines, design standards, and architecture decisions, please refer to the `docs/` folder:
+- [Architecture](docs/ARCHITECTURE.md): how the site and its automation work
+- [Design manual](docs/DESIGN_MANUAL.md): colours, fonts and the glass effect
+- [Rules for people and AI agents](AGENTS.md): read them before you change something
 
-- [Architecture Documentation](docs/ARCHITECTURE.md)
-- [Design Manual](docs/DESIGN_MANUAL.md)
+## 🚀 Local development
 
-## 🛠️ Tech Stack
-
-This project is built using a modern frontend stack:
-
-- **Astro** - For blazing fast static site generation (SSG) with zero JavaScript shipped by default.
-- **Tailwind CSS v4** - For rapid, utility-first styling.
-- **Vanilla i18n** - Typed translation dictionaries in `src/i18n/`, resolved at build time.
-- **Playwright** - For end-to-end (E2E) testing.
-
-## 🚀 Local Development
-
-1. **Install dependencies:**
-
-   ```bash
-   npm install
-   ```
-
-2. **Start the development server:**
-
-   ```bash
-   npm run dev
-   ```
-
-   The site will be available at `http://localhost:4321`.
-
-3. **Translations:**
-   UI strings live in `src/i18n/cs.ts` (Czech, the default) and `src/i18n/en.ts`.
-   Add a key to both files; `npm run typecheck` fails if either locale is missing it.
-   See [Architecture Documentation](docs/ARCHITECTURE.md#internationalisation) for details.
-
-## 🧪 Testing
-
-Run the Playwright test suite to ensure everything is working correctly:
+You need Node.js 24 (see `.nvmrc`).
 
 ```bash
-npx playwright test
+npm install
+npm run dev
 ```
+
+The site is then at `http://localhost:4321`.
+
+## ✍️ Common changes
+
+| What                              | Where                                                                            |
+| --------------------------------- | -------------------------------------------------------------------------------- |
+| Text on a page                    | `src/i18n/cs.ts` and `src/i18n/en.ts`                                            |
+| Address, account, social networks | `src/data/organization.ts`                                                       |
+| Programs in the contact form      | `src/data/programs.ts`                                                           |
+| Team                              | `src/data/team.ts`                                                               |
+| Privacy policy                    | `src/pages/ochrana-osobnich-udaju.astro` and `src/pages/en/privacy-policy.astro` |
+
+**New article:** add a Markdown file to `src/content/clanky/`. The name of the file becomes its address.
+
+```markdown
+---
+title: "Voda a sucho"
+description: "One or two sentences for the list of articles and for Google."
+pubDate: 2026-12-25
+lang: "cs"
+---
+```
+
+The English version is another file with `lang: "en"` and `translationOf: "voda-a-sucho"`, the name of the Czech file without `.md`. The list of articles, the language menu, the sitemap and `llms.txt` then update themselves.
+
+## 🧪 Checks
+
+```bash
+npm run test:unit
+npm run build && npm run check:site
+npx playwright install && npm run test:e2e
+```
+
+CI runs all of them on every pull request.
 
 ---
 

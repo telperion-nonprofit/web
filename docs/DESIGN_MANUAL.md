@@ -30,3 +30,5 @@ This custom Tailwind utility class provides a glassmorphism effect for card comp
 ```
 
 It applies a translucent cream background, a backdrop blur for depth, and a subtle border using the dark green color for definition.
+
+Fade a blurred element itself, never its parent. A parent with an opacity below 1 cuts the element off from the page behind it, so the blur disappears during the fade and jumps back in at the end.
