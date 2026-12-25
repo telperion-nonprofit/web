@@ -1,90 +1,120 @@
 # Architecture
 
-This document details the primary technologies and workflows used in this codebase.
+How the site works and why. The rules for changes are in
+[AGENTS.md](../AGENTS.md).
 
-## Stack Overview
+## Site
 
-### Astro SSG
+[Astro](https://astro.build) builds every page to a static file and
+[Tailwind CSS v4](https://tailwindcss.com) styles it. There is no server code and
+no UI framework: Vercel serves `dist/` with the headers and redirects from
+`vercel.json`. Do not add the Vercel adapter for that, it is only for pages that
+a server renders.
 
-Astro is used as the core framework for Static Site Generation (SSG). It allows us to build fast, content-focused websites by pre-rendering pages at build time and delivering zero JavaScript by default, unless explicitly required by interactive components (Islands architecture).
+| Path              | What is there                                               |
+| ----------------- | ----------------------------------------------------------- |
+| `src/pages/`      | Addresses. The Czech ones here, the English ones in `en/`   |
+| `src/views/`      | The pages themselves, once for both languages               |
+| `src/components/` | Parts of the pages                                          |
+| `src/content/`    | Articles in Markdown                                        |
+| `src/data/`       | Facts about the association and its programs                |
+| `src/i18n/`       | Texts and the addresses of the pages in both languages      |
+| `src/scripts/`    | Code for the browser that more than one component uses      |
+| `src/utils/`      | Code for the build: articles, structured data, Markdown, QR |
+| `scripts/`        | `check-site.mjs`, the check of the finished pages           |
 
-### Tailwind v4
+### Dialogs
 
-Tailwind CSS v4 is used for styling. It provides a utility-first approach to writing CSS, enabling rapid UI development directly within markup files without the need for traditional stylesheets.
+The contact form, the donation window and the enlarged photo are native
+`<dialog>` elements. The browser keeps the focus inside and gives it back, closes
+them with Escape and blocks the page behind. `src/scripts/dialog.ts` adds the fade
+and the click beside the window. Any script opens them with an event:
+`open-contact-modal` or `open-donation-modal`. Values in `detail` fill them in.
 
-### Internationalisation
+## Languages
 
-Localisation is a small, dependency-free module in `src/i18n/`. Everything is
-resolved at build time, so no translation code or dictionary reaches the
-browser.
+A small module without dependencies in `src/i18n/`. The build resolves
+everything, so no dictionary reaches the browser.
 
-- **Routing** — Czech is the default locale and has no URL prefix; English lives
-  under `/en/`. Pages with translated slugs (e.g. `/kontakty` ↔ `/en/contacts`)
-  are listed in `routeMap` in `src/i18n/index.ts`; `translatePath()` maps a path
-  to the other locale and powers the language switcher and `hreflang` links.
-- **Dictionaries** — `src/i18n/cs.ts` and `src/i18n/en.ts` are flat
-  `key → string` objects. `cs.ts` defines the set of keys and `en.ts` is typed
-  against it, so `astro check` fails on a missing, extra or misspelt key.
-- **Lookup** — components call
-  `useTranslations(getLangFromUrl(Astro.url))` and use the returned `t()`.
-  Keys are typed, so `t("typo")` is a type error rather than raw text on the page.
-- **Pages** — each page's markup lives once in `src/views/`. The route files in
-  `src/pages/` (Czech) and `src/pages/en/` (English) only render that view, which
-  picks the locale from the URL. Long-form content (articles, privacy policy)
-  stays written separately per language.
+- **Addresses:** Czech has no prefix, English is under `/en`. `routeMap` in
+  `src/i18n/index.ts` lists the pages whose address is translated, such as
+  `/kontakty` and `/en/contacts`.
+- **Texts:** `cs.ts` defines the keys and `en.ts` has the type of `cs.ts`, so
+  `npm run typecheck` fails on a missing or misspelt key.
+- **Pages:** a component calls `useTranslations(getLangFromUrl(Astro.url))` and
+  gets `t()`.
+- **Articles:** each language has its own file and its own address. The English
+  file names the Czech one in `translationOf`, and the language menu leads from
+  one to the other. An unknown name stops the build.
 
-### Playwright
+## Search engines and AI agents
 
-Playwright is used for end-to-end (E2E) testing. It ensures the application works correctly across different browsers by simulating real user interactions, checking for visual regressions, and validating functionality.
+- **One address for each page.** The canonical link, the language links, the
+  sitemap and all links on the site leave out the slash at the end. `vercel.json`
+  redirects the other form.
+- **Name of the site.** Google takes it from `WebSite.name` in the
+  [structured data](https://developers.google.com/search/docs/appearance/site-names)
+  of the home page (`src/utils/structured-data.ts`).
+- **[`/llms.txt`](https://llmstxt.org)** and `/en/llms.txt` give AI agents an
+  overview of the site. Every article also has a copy in Markdown (its address
+  with `.md`). `src/utils/markdown.ts` makes them from the same texts and data as
+  the pages. `vercel.json` keeps these copies out of search results.
+- **[WebMCP](https://developer.chrome.com/docs/ai/webmcp)** in
+  `src/scripts/webmcp.ts` gives tools to an AI agent in the visitor's browser: to
+  read the site, open the contact form with values and show the donation window.
+  It is an experiment of browsers. The others do not download the script.
 
-## Continuous Integration
+`npm run check:site` checks all of this on every page of a build.
 
-`.github/workflows/ci.yml` runs on every push to `main` and every pull request
-targeting it:
+## Tests
 
-- **`static`** — `format:check`, `lint`, `typecheck` (`astro check`),
-  `test:unit` (node:test via tsx) and `build`. Fast, and it fails before the
-  expensive browser jobs start.
-- **`e2e`** — one job per Playwright project (chromium, firefox, webkit, Mobile
-  Chrome, Mobile Safari), each installing only the browser it needs.
-- **`ci`** — an aggregate job that fails if any of the above did. Point branch
-  protection at this single check so the matrix can change without
-  reconfiguring the repository.
+| Command              | What it runs                                                     |
+| -------------------- | ---------------------------------------------------------------- |
+| `npm run test:unit`  | `tests/unit/*.test.ts`, code without a browser, with `node:test` |
+| `npm run check:site` | `scripts/check-site.mjs` over every page in `dist/`              |
+| `npm run test:e2e`   | `tests/*.spec.ts`, the site in five browsers, with Playwright    |
+| `npm run test:look`  | `tests/look.spec.ts`, every page looks as before the change      |
 
-Node is pinned through `.nvmrc` so local and CI runs agree.
+Playwright builds the site and serves it with the headers from `vercel.json`.
+The tests see what a visitor gets, including a script that the
+`Content-Security-Policy` blocks.
 
-### Test layout
+## Automation
 
-- `tests/unit/**/*.test.ts` — `node:test` suites, run by `npm run test:unit`.
-- `tests/**/*.spec.ts` — Playwright suites, run by `npm run test:e2e`.
+Everything below runs in GitHub Actions without a person.
 
-Playwright's `testMatch` is restricted to `*.spec.ts` on purpose: the node:test
-files match its default pattern, and importing them made every browser project
-re-execute them.
+1. **`ci.yml`** checks each pull request: format, lint, types, unit tests, build,
+   `check:site`, new dependencies with a known vulnerability, and the browsers.
+   An update from Dependabot must also leave the look of every page as it is.
+   The last job, **`CI`**, passes only if all the others did.
+2. **`dependabot.yml`** opens pull requests with updates every Monday, and with
+   security updates at once. A weekly update must be a week old.
+3. **`dependabot-auto-merge.yml`** queues each of them for a merge. GitHub merges
+   when `CI` passes, major versions included.
+4. **`claude-fix-dependabot.yml`** calls Claude when `CI` fails on an npm update.
+   Claude adapts the code and pushes once. If that is not possible, it writes a
+   comment and the pull request waits for a person.
+5. **`weekly-check.yml`** runs all of CI on `main` every Wednesday and looks for
+   what got stuck: updates, security alerts, a deployment. It keeps one issue
+   about it and closes the issue when everything works.
+6. **`typescript-7-readiness.yml`** opens an issue once the tools accept
+   TypeScript 7, which `dependabot.yml` holds back until then.
 
-## Dependabot
+Vercel deploys `main` and a preview of each pull request on its own.
 
-`.github/dependabot.yml` opens weekly npm and GitHub Actions updates, grouping
-patch and minor bumps so one green CI run lands the whole batch.
+### What it needs from the settings
 
-`.github/workflows/dependabot-auto-merge.yml` then enables auto-merge on every
-Dependabot PR, majors included. Auto-merge queues the merge — GitHub only
-performs it once the required checks pass, so red CI still blocks an update.
+- **Settings → General → Allow auto-merge.**
+- A ruleset on `main` that requires the check **`CI`**. Without a required check
+  there is nothing for auto-merge to wait for.
+- The [Claude GitHub App](https://github.com/apps/claude) on the repository. Its
+  push starts CI, a push with the token of a workflow would not.
+- The secret `CLAUDE_CODE_OAUTH_TOKEN` for Actions. `claude setup-token` makes it,
+  and it is valid for a year.
 
-When CI fails on an npm update, `.github/workflows/claude-fix-dependabot.yml`
-runs Claude Code on the branch: it reads the failed log, adapts the code to the
-new version and pushes the fix, which starts CI again. Claude gets one attempt
-per Dependabot push; if it cannot fix the update cleanly, it comments on the PR
-instead and the PR waits for a human. GitHub Actions updates are not handed to
-Claude, because its GitHub App cannot change workflow files.
+### What a person still does
 
-This needs, in the repository settings:
-
-1. **Settings → General → Pull Requests → Allow auto-merge.**
-2. A ruleset on `main` with **`CI`** as a required status check. Without a
-   required check there is nothing for auto-merge to wait on.
-3. The [Claude GitHub App](https://github.com/apps/claude) installed on the
-   repository. Its pushes start CI; pushes made with `GITHUB_TOKEN` would not.
-4. A `CLAUDE_CODE_OAUTH_TOKEN` secret (**Settings → Secrets and variables →
-   Actions**), created with `claude setup-token`. The token is valid for a
-   year.
+- Merges a new major version of a GitHub Action. The token of a workflow may not
+  change workflow files.
+- Renews `CLAUDE_CODE_OAUTH_TOKEN` once a year.
+- Solves what the issue of the weekly check says.

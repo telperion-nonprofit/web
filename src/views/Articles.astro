@@ -1,23 +1,21 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
 import SectionBadge from "../components/SectionBadge.astro";
+import { articlePath, getArticles } from "../utils/articles";
 import { formatDate } from "../utils/date";
-import { getLangFromUrl, translatePath, useTranslations } from "../i18n";
+import { getLangFromUrl, useTranslations } from "../i18n";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const articles = (
-  await getCollection("clanky", ({ data }) => data.lang === lang)
-).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
-
-const articleUrl = (id: string) =>
-  translatePath(`/clanky/${id.replace(/\.md$/, "")}`, lang);
+const articles = await getArticles(lang);
 ---
 
-<Layout title={t("articles.page_title")}>
+<Layout
+  title={t("articles.page_title")}
+  description={t("articles.description")}
+>
   <section class="pt-12 pb-8 px-4 max-w-4xl mx-auto text-center">
     <SectionBadge>{t("articles.badge")}</SectionBadge>
     <h1 class="text-4xl md:text-5xl font-serif font-bold text-brand-green mb-6">
@@ -47,7 +45,7 @@ const articleUrl = (id: string) =>
 
             <h2 class="text-2xl font-serif font-bold text-brand-green mb-3 line-clamp-2">
               <a
-                href={articleUrl(article.id)}
+                href={articlePath(article)}
                 class="hover:text-dark-green transition-colors"
               >
                 {article.data.title}
@@ -63,7 +61,7 @@ const articleUrl = (id: string) =>
                 {article.data.author}
               </span>
               <a
-                href={articleUrl(article.id)}
+                href={articlePath(article)}
                 class="inline-flex items-center gap-1 text-sm font-bold text-dark-green hover:text-brand-green transition-colors group"
               >
                 {t("articles.read_more")}

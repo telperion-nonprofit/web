@@ -9,14 +9,6 @@
   --font-serif: "Playfair Display Variable", serif;
 }
 
-@layer base {
-  .dark-disabled {
-    --color-cream: #0b210e;
-    --color-brand-green: #a3e635;
-    --color-dark-green: #f8f4dd;
-  }
-}
-
 @utility glass-card {
   @apply bg-cream/40 backdrop-blur-sm border border-dark-green/10;
 }
@@ -28,6 +20,11 @@ html {
 body {
   background-color: var(--color-cream);
   color: var(--color-dark-green);
+}
+
+/* The page behind an open dialog stays where it is. */
+body:has(dialog[open]) {
+  overflow: hidden;
 }
 
 h1,

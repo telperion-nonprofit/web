@@ -4,6 +4,7 @@ description: How does human activity affect other animals? Take a look at the im
 pubDate: 2024-05-28
 author: Jakub Nekvasil
 lang: en
+translationOf: vliv-lidi-na-zvirata
 ---
 
 How the human activity impacts other animals? Prehistoric human regarded animals as a source of food and later as workforce, but they have never caused too much loss and certainly not extinction to any species.

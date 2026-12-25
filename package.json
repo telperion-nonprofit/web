@@ -4,63 +4,61 @@
   "version": "1.0.0",
   "private": true,
   "engines": {
-    "node": ">=24"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "check:head": "node scripts/check-head-integrity.mjs",
+    "check:site": "node scripts/check-site.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "test": "npm run test:unit && playwright test",
     "test:ui": "playwright test --ui",
     "test:unit": "tsx --test 'tests/unit/**/*.test.ts'",
     "test:e2e": "playwright test",
+    "test:look": "BEFORE=../before playwright test look --project=chromium --project=\"Mobile Chrome\"",
     "typecheck": "astro check",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.9",
-    "@astrojs/sitemap": "^3.7.6",
-    "@astrojs/vercel": "^11.0.22",
-    "@fontsource-variable/manrope": "^5.3.0",
-    "@fontsource-variable/playfair-display": "^5.3.0",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/playfair-display": "^5.3.1",
     "@iconify-json/mdi": "^1.2.3",
-    "@sentry/astro": "^11.19.0",
+    "@sentry/astro": "^11.28.0",
     "@tailwindcss/vite": "^4.3.5",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
-    "astro": "^7.4.13",
+    "astro": "^7.5.2",
     "astro-icon": "^1.2.0",
     "qrcode": "^1.5.4",
-    "tailwindcss": "^4.3.2"
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.66.1",
     "@types/qrcode": "^1.5.6",
-    "@typescript-eslint/parser": "^8.74.0",
-    "eslint": "^10.15.0",
-    "eslint-plugin-astro": "^3.2.2",
-    "globals": "^17.14.0",
+    "@typescript-eslint/parser": "^8.76.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.0",
     "parse5": "^8.1.1",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.76.0"
   },
   "allowScripts": {
-    "esbuild@0.24.2": true,
-    "esbuild@0.28.1": true,
-    "esbuild@0.27.7": true
+    "esbuild": false
   },
   "overrides": {
-    "@vercel/routing-utils": {
-      "path-to-regexp": "6.3.0"
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
     }
   }
 }

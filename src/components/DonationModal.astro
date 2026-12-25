@@ -1,35 +1,36 @@
 ---
 import { Icon } from "astro-icon/components";
+import { organization } from "../data/organization";
 import { getLangFromUrl, useTranslations } from "../i18n";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+
+const { account } = organization;
+const amounts = ["100", "200", "500", "1000", "other"];
 ---
 
-<div
+<dialog
   id="donation-modal"
-  class="fixed inset-0 z-[100] hidden"
+  class="group fixed inset-0 h-full w-full max-h-none max-w-none bg-transparent text-dark-green backdrop:bg-transparent"
   aria-labelledby="donation-modal-title"
-  role="dialog"
-  aria-modal="true"
-  data-iban={t("donation_modal.iban")}
+  data-iban={account.iban}
+  data-account={account.number}
   data-qr-msg={t("donation_modal.qr_msg")}
 >
-  <div
-    id="donation-modal-backdrop"
-    class="fixed inset-0 bg-dark-green/60 backdrop-blur-sm transition-opacity opacity-0 duration-300"
-  ></div>
+  <div class="fixed inset-0 bg-dark-green/60 backdrop-blur-sm transition-opacity opacity-0 duration-300 group-data-open:opacity-100"></div>
 
   <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
-    <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
-      <div
-        id="donation-modal-panel"
-        class="relative transform overflow-hidden rounded-3xl bg-cream text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-xl scale-95 opacity-0 duration-300"
-      >
+    <div
+      class="flex min-h-full items-center justify-center p-4 text-center sm:p-0"
+      data-close
+    >
+      <div class="relative transform overflow-hidden rounded-3xl bg-cream text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-xl scale-95 opacity-0 duration-300 group-data-open:scale-100 group-data-open:opacity-100">
         <button
           type="button"
-          id="close-donation-modal-btn"
           class="absolute right-6 top-6 text-dark-green/50 hover:text-brand-green transition-colors focus:outline-none rounded-full p-1 hover:bg-brand-green/10"
+          autofocus
+          data-close
         >
           <span class="sr-only">{t("modal.close")}</span>
           <Icon name="mdi:close" class="h-6 w-6" />
@@ -58,41 +59,20 @@ const t = useTranslations(lang);
           <div class="mt-6 flex flex-col md:flex-row gap-6">
             <div class="flex-1 space-y-4">
               <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                <button
-                  type="button"
-                  class="amount-btn w-full rounded-xl bg-white px-3 py-2 text-sm font-semibold text-dark-green shadow-sm ring-1 ring-inset ring-dark-green/20 hover:bg-brand-green/5 focus:outline-none focus:ring-2 focus:ring-brand-green data-[active=true]:bg-brand-green data-[active=true]:text-white data-[active=true]:ring-brand-green"
-                  data-amount="100"
-                >
-                  100 Kč
-                </button>
-                <button
-                  type="button"
-                  class="amount-btn w-full rounded-xl bg-white px-3 py-2 text-sm font-semibold text-dark-green shadow-sm ring-1 ring-inset ring-dark-green/20 hover:bg-brand-green/5 focus:outline-none focus:ring-2 focus:ring-brand-green data-[active=true]:bg-brand-green data-[active=true]:text-white data-[active=true]:ring-brand-green"
-                  data-amount="200"
-                >
-                  200 Kč
-                </button>
-                <button
-                  type="button"
-                  class="amount-btn w-full rounded-xl bg-white px-3 py-2 text-sm font-semibold text-dark-green shadow-sm ring-1 ring-inset ring-dark-green/20 hover:bg-brand-green/5 focus:outline-none focus:ring-2 focus:ring-brand-green data-[active=true]:bg-brand-green data-[active=true]:text-white data-[active=true]:ring-brand-green"
-                  data-amount="500"
-                >
-                  500 Kč
-                </button>
-                <button
-                  type="button"
-                  class="amount-btn w-full rounded-xl bg-white px-3 py-2 text-sm font-semibold text-dark-green shadow-sm ring-1 ring-inset ring-dark-green/20 hover:bg-brand-green/5 focus:outline-none focus:ring-2 focus:ring-brand-green data-[active=true]:bg-brand-green data-[active=true]:text-white data-[active=true]:ring-brand-green"
-                  data-amount="1000"
-                >
-                  1000 Kč
-                </button>
-                <button
-                  type="button"
-                  class="amount-btn w-full rounded-xl bg-white px-3 py-2 text-sm font-semibold text-dark-green shadow-sm ring-1 ring-inset ring-dark-green/20 hover:bg-brand-green/5 focus:outline-none focus:ring-2 focus:ring-brand-green data-[active=true]:bg-brand-green data-[active=true]:text-white data-[active=true]:ring-brand-green sm:col-span-2"
-                  data-amount="other"
-                >
-                  {t("donation_modal.amount_other")}
-                </button>
+                {amounts.map((amount) => (
+                  <button
+                    type="button"
+                    class:list={[
+                      "amount-btn w-full rounded-xl bg-white px-3 py-2 text-sm font-semibold text-dark-green shadow-sm ring-1 ring-inset ring-dark-green/20 hover:bg-brand-green/5 focus:outline-none focus:ring-2 focus:ring-brand-green data-[active=true]:bg-brand-green data-[active=true]:text-white data-[active=true]:ring-brand-green",
+                      amount === "other" && "sm:col-span-2",
+                    ]}
+                    data-amount={amount}
+                  >
+                    {amount === "other"
+                      ? t("donation_modal.amount_other")
+                      : `${amount} Kč`}
+                  </button>
+                ))}
               </div>
 
               <div id="custom-amount-container" class="hidden">
@@ -116,11 +96,8 @@ const t = useTranslations(lang);
                 <p class="mb-1 text-xs font-bold uppercase tracking-wider text-dark-green/60">
                   {t("donation_modal.account_number")}
                 </p>
-                <div
-                  class="text-xl font-bold tracking-wide text-brand-green break-all"
-                  id="account-number-display"
-                >
-                  2102801318/2010
+                <div class="text-xl font-bold tracking-wide text-brand-green break-all">
+                  {account.number}
                 </div>
                 <button
                   type="button"
@@ -143,7 +120,6 @@ const t = useTranslations(lang);
               <div class="rounded-2xl bg-white p-4 shadow-sm border-2 border-brand-green">
                 <img
                   id="qr-code-img"
-                  src=""
                   alt="QR Platba"
                   class="h-48 w-48 object-contain"
                 />
@@ -153,7 +129,7 @@ const t = useTranslations(lang);
 
           <div class="mt-4 text-center text-sm text-dark-green/70">
             <a
-              href="https://ib.fio.cz/ib/transparent?a=2102801318"
+              href={account.statementUrl}
               target="_blank"
               rel="noopener noreferrer"
               class="text-brand-green hover:underline"
@@ -165,8 +141,8 @@ const t = useTranslations(lang);
         <div class="bg-brand-green/5 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 border-t border-brand-green/10">
           <button
             type="button"
-            id="close-donation-modal-confirm"
             class="mt-3 inline-flex w-full justify-center rounded-full bg-white px-6 py-2.5 text-sm font-bold text-dark-green shadow-sm ring-1 ring-inset ring-dark-green/20 hover:bg-gray-50 sm:mt-0 sm:w-auto"
+            data-close
           >
             {t("modal.button.cancel")}
           </button>
@@ -174,187 +150,87 @@ const t = useTranslations(lang);
       </div>
     </div>
   </div>
-</div>
+</dialog>
 
 <script>
-  let generateQRDataURILazy:
-    | ((options: {
-        iban: string;
-        amount?: number;
-        message?: string;
-      }) => Promise<string>)
-    | null = null;
+  import { setupDialog } from "../scripts/dialog";
 
-  const getGenerateQRDataURI = async () => {
-    if (generateQRDataURILazy) return generateQRDataURILazy;
-    const mod = await import("../utils/qr");
-    generateQRDataURILazy = mod.generateQRDataURI;
-    return generateQRDataURILazy;
+  const dialog = document.querySelector<HTMLDialogElement>("#donation-modal")!;
+  const { iban = "", account = "", qrMsg } = dialog.dataset;
+  const amountButtons =
+    dialog.querySelectorAll<HTMLButtonElement>(".amount-btn");
+  const customAmount = dialog.querySelector("#custom-amount-container")!;
+  const customInput = dialog.querySelector<HTMLInputElement>(
+    "#custom-amount-input",
+  )!;
+  const qrCode = dialog.querySelector<HTMLImageElement>("#qr-code-img")!;
+  const { open } = setupDialog(dialog);
+
+  let amount: number | undefined;
+  let typing: ReturnType<typeof setTimeout> | undefined;
+
+  const renderQR = async () => {
+    clearTimeout(typing);
+    const rendered = amount;
+    // Only a visitor who opens the dialog downloads the QR library.
+    const { generateQRDataURI } = await import("../utils/qr");
+    const uri = await generateQRDataURI({ iban, amount, message: qrMsg });
+    // The visitor can choose another amount in the meantime.
+    if (rendered === amount && uri) qrCode.src = uri;
   };
 
-  document.addEventListener("astro:page-load", () => {
-    setupModal();
-  });
+  /** `undefined` leaves the amount to the donor's banking app. */
+  const select = (active?: HTMLButtonElement) => {
+    for (const button of amountButtons) {
+      button.dataset.active = String(button === active);
+    }
+    const custom = active?.dataset.amount === "other";
+    customAmount.classList.toggle("hidden", !custom);
+    const chosen = custom ? customInput.value : active?.dataset.amount;
+    amount = Number(chosen) > 0 ? Number(chosen) : undefined;
+  };
 
-  document.addEventListener("DOMContentLoaded", () => {
-    // Check if not handled by astro:page-load (first load without view transitions)
-    setupModal();
-  });
-
-  function setupModal() {
-    const modal = document.getElementById("donation-modal");
-    const backdrop = document.getElementById("donation-modal-backdrop");
-    const panel = document.getElementById("donation-modal-panel");
-    const closeBtn = document.getElementById("close-donation-modal-btn");
-    const cancelBtn = document.getElementById("close-donation-modal-confirm");
-
-    const amountBtns = document.querySelectorAll(".amount-btn");
-    const customAmountContainer = document.getElementById(
-      "custom-amount-container",
-    );
-    const customAmountInput = document.getElementById(
-      "custom-amount-input",
-    ) as HTMLInputElement;
-    const qrCodeImg = document.getElementById(
-      "qr-code-img",
-    ) as HTMLImageElement;
-    const copyAccountBtn = document.getElementById("copy-account-btn");
-
-    if (!modal || !backdrop || !panel) return;
-
-    // The static info
-    const iban = modal.getAttribute("data-iban") || "";
-    const qrMessage = modal.getAttribute("data-qr-msg") || "";
-    const accountNumber = "2102801318/2010"; // Domestic
-
-    let currentAmount: number | undefined = undefined;
-
-    const renderQR = async () => {
-      const generateQRDataURI = await getGenerateQRDataURI();
-      const dataUri = await generateQRDataURI({
-        iban,
-        amount: currentAmount,
-        message: qrMessage,
-      });
-      if (qrCodeImg && dataUri) {
-        qrCodeImg.src = dataUri;
-      }
-    };
-
-    const handleAmountSelection = (btn: Element) => {
-      // Clear all active states
-      amountBtns.forEach((b) => b.setAttribute("data-active", "false"));
-      btn.setAttribute("data-active", "true");
-
-      const amountVal = btn.getAttribute("data-amount");
-
-      if (amountVal === "other") {
-        customAmountContainer?.classList.remove("hidden");
-        currentAmount = customAmountInput?.value
-          ? parseFloat(customAmountInput.value)
-          : undefined;
-      } else {
-        customAmountContainer?.classList.add("hidden");
-        currentAmount = parseFloat(amountVal || "0");
-      }
-
-      if (debounceTimer) {
-        clearTimeout(debounceTimer);
-        debounceTimer = null;
-      }
+  for (const button of amountButtons) {
+    button.addEventListener("click", () => {
+      select(button);
       renderQR();
-    };
-
-    amountBtns.forEach((btn) => {
-      btn.addEventListener("click", () => handleAmountSelection(btn));
-    });
-
-    let debounceTimer: ReturnType<typeof setTimeout> | null = null;
-    customAmountInput?.addEventListener("input", () => {
-      const val = parseFloat(customAmountInput.value);
-      currentAmount = isNaN(val) || val <= 0 ? undefined : val;
-      if (debounceTimer) {
-        clearTimeout(debounceTimer);
-      }
-      debounceTimer = setTimeout(() => {
-        renderQR();
-      }, 300);
-    });
-
-    const copyBtnDefault = copyAccountBtn?.querySelector(".copy-btn-default");
-    const copyBtnSuccess = copyAccountBtn?.querySelector(".copy-btn-success");
-
-    copyAccountBtn?.addEventListener("click", () => {
-      navigator.clipboard.writeText(accountNumber).then(() => {
-        if (copyBtnDefault && copyBtnSuccess) {
-          copyBtnDefault.classList.add("hidden");
-          copyBtnSuccess.classList.remove("hidden");
-          copyBtnSuccess.classList.add("flex");
-
-          setTimeout(() => {
-            copyBtnSuccess.classList.add("hidden");
-            copyBtnSuccess.classList.remove("flex");
-            copyBtnDefault.classList.remove("hidden");
-          }, 2000);
-        }
-      });
-    });
-
-    const openModal = () => {
-      modal.classList.remove("hidden");
-      // Use setTimeout to allow display:block to apply before changing opacity
-      setTimeout(() => {
-        backdrop.classList.remove("opacity-0");
-        panel.classList.remove("scale-95", "opacity-0");
-        panel.classList.add("scale-100", "opacity-100");
-      }, 10);
-      document.body.style.overflow = "hidden";
-
-      // Initial QR render without amount
-      renderQR();
-    };
-
-    const closeModal = () => {
-      backdrop.classList.add("opacity-0");
-      panel.classList.remove("scale-100", "opacity-100");
-      panel.classList.add("scale-95", "opacity-0");
-
-      setTimeout(() => {
-        modal.classList.add("hidden");
-      }, 300);
-      document.body.style.overflow = "";
-
-      if (debounceTimer) {
-        clearTimeout(debounceTimer);
-        debounceTimer = null;
-      }
-
-      // Reset UI state
-      amountBtns.forEach((b) => b.setAttribute("data-active", "false"));
-      customAmountContainer?.classList.add("hidden");
-      if (customAmountInput) customAmountInput.value = "";
-      currentAmount = undefined;
-    };
-
-    // Listen for custom event
-    document.removeEventListener("open-donation-modal", openModal);
-    document.addEventListener("open-donation-modal", openModal);
-
-    closeBtn?.addEventListener("click", closeModal);
-    cancelBtn?.addEventListener("click", closeModal);
-
-    // Close on click outside
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal.querySelector(".min-h-full")) {
-        closeModal();
-      }
-    });
-
-    // Close on escape
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !modal.classList.contains("hidden")) {
-        closeModal();
-      }
     });
   }
+
+  customInput.addEventListener("input", () => {
+    amount =
+      Number(customInput.value) > 0 ? Number(customInput.value) : undefined;
+    clearTimeout(typing);
+    typing = setTimeout(renderQR, 300);
+  });
+
+  const copyButton = dialog.querySelector("#copy-account-btn")!;
+  const copyLabel = copyButton.querySelector(".copy-btn-default")!;
+  const copiedLabel = copyButton.querySelector(".copy-btn-success")!;
+  const showCopied = (copied: boolean) => {
+    copyLabel.classList.toggle("hidden", copied);
+    copiedLabel.classList.toggle("hidden", !copied);
+    copiedLabel.classList.toggle("flex", copied);
+  };
+  copyButton.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(account);
+    showCopied(true);
+    setTimeout(() => showCopied(false), 2000);
+  });
+
+  // `detail` can choose the amount: { amount: 300 }
+  document.addEventListener("open-donation-modal", (event) => {
+    const { detail } = event as CustomEvent<{ amount?: number } | null>;
+    if (detail?.amount) {
+      customInput.value = String(detail.amount);
+      select(amountButtons[amountButtons.length - 1]);
+    }
+    open();
+    renderQR();
+  });
+  dialog.addEventListener("close", () => {
+    clearTimeout(typing);
+    customInput.value = "";
+    select();
+  });
 </script>

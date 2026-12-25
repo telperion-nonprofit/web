@@ -1,0 +1,182 @@
+---
+import { Icon } from "astro-icon/components";
+import { topics } from "../data/programs";
+import { getLangFromUrl, useTranslations } from "../i18n";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const labelClass = "block text-sm font-medium leading-6 text-dark-green";
+const fieldClass =
+  "block w-full rounded-xl border-0 py-2.5 px-4 text-dark-green shadow-sm ring-1 ring-inset ring-dark-green/20 focus:ring-2 focus:ring-inset focus:ring-brand-green sm:text-sm sm:leading-6 bg-white/50";
+---
+
+<dialog
+  id="contact-modal"
+  class="group fixed inset-0 h-full w-full max-h-none max-w-none bg-transparent text-dark-green backdrop:bg-transparent"
+  aria-labelledby="modal-title"
+>
+  <div class="fixed inset-0 bg-dark-green/60 backdrop-blur-sm transition-opacity opacity-0 duration-300 group-data-open:opacity-100"></div>
+
+  <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
+    <div
+      class="flex min-h-full items-center justify-center p-4 text-center sm:p-0"
+      data-close
+    >
+      <div class="relative transform overflow-hidden rounded-3xl bg-cream text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg scale-95 opacity-0 duration-300 group-data-open:scale-100 group-data-open:opacity-100">
+        <button
+          type="button"
+          class="absolute right-6 top-6 text-dark-green/50 hover:text-brand-green transition-colors focus:outline-none rounded-full p-1 hover:bg-brand-green/10"
+          autofocus
+          data-close
+        >
+          <span class="sr-only">{t("modal.close")}</span>
+          <Icon name="mdi:close" class="h-6 w-6" />
+        </button>
+
+        <div class="px-6 pb-4 pt-8 sm:p-8 sm:pb-6">
+          <div class="sm:flex sm:items-start">
+            <div class="mx-auto flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-green/10 sm:mx-0 sm:h-12 sm:w-12 border border-brand-green/20">
+              <Icon
+                name="mdi:email-fast-outline"
+                class="h-6 w-6 text-brand-green"
+              />
+            </div>
+            <div class="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left">
+              <h3
+                class="text-2xl font-serif font-bold leading-6 text-brand-green"
+                id="modal-title"
+              >
+                {t("modal.title")}
+              </h3>
+              <div class="mt-2">
+                <p class="text-sm text-dark-green/80">
+                  {t("modal.description")}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <form
+            action="https://formspree.io/f/xyknzgwp"
+            method="POST"
+            class="mt-6 space-y-4"
+          >
+            <input type="hidden" name="language" value={lang} />
+            <div>
+              <label for="name" class={labelClass}>
+                {t("modal.label.name")}
+              </label>
+              <div class="mt-1">
+                <input
+                  type="text"
+                  name="name"
+                  id="name"
+                  autocomplete="name"
+                  required
+                  class={fieldClass}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="email" class={labelClass}>
+                {t("modal.label.email")}
+              </label>
+              <div class="mt-1">
+                <input
+                  type="email"
+                  name="email"
+                  id="email"
+                  autocomplete="email"
+                  required
+                  class={fieldClass}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="phone" class={labelClass}>
+                {t("modal.label.phone")}
+              </label>
+              <div class="mt-1">
+                <input
+                  type="tel"
+                  name="phone"
+                  id="phone"
+                  autocomplete="tel"
+                  class={fieldClass}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="program" class={labelClass}>
+                {t("modal.label.program")}
+              </label>
+              <div class="mt-1">
+                <select name="program" id="program" required class={fieldClass}>
+                  <option value="" disabled selected>
+                    {t("modal.program.placeholder")}
+                  </option>
+                  {topics.map(({ value, label }) => (
+                    <option value={value}>{t(label)}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="message" class={labelClass}>
+                {t("modal.label.message")}
+              </label>
+              <div class="mt-1">
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  required
+                  class:list={[fieldClass, "resize-none"]}
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="mt-6 sm:mt-8 sm:flex sm:flex-row-reverse gap-3">
+              <button
+                type="submit"
+                class="inline-flex w-full justify-center rounded-full bg-brand-green px-6 py-3 text-sm font-bold text-cream shadow-sm hover:bg-dark-green sm:w-auto transition-colors"
+              >
+                {t("modal.button.submit")}
+              </button>
+              <button
+                type="button"
+                class="mt-3 inline-flex w-full justify-center rounded-full bg-white px-6 py-3 text-sm font-bold text-dark-green shadow-sm ring-1 ring-inset ring-dark-green/20 hover:bg-gray-50 sm:mt-0 sm:w-auto transition-colors"
+                data-close
+              >
+                {t("modal.button.cancel")}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import { setupDialog } from "../scripts/dialog";
+
+  const dialog = document.querySelector<HTMLDialogElement>("#contact-modal")!;
+  const fields = dialog.querySelector("form")!.elements;
+  const { open } = setupDialog(dialog);
+
+  // `detail` can fill in the form: { program: "klima-dny", message: "…" }
+  document.addEventListener("open-contact-modal", (event) => {
+    const values = (event as CustomEvent<Record<string, string> | null>).detail;
+    for (const [name, value] of Object.entries(values ?? {})) {
+      const field = fields.namedItem(name);
+      if (field) (field as HTMLInputElement).value = value;
+    }
+    open();
+  });
+</script>

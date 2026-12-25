@@ -7,7 +7,7 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<Layout title={t("other.page_title")}>
+<Layout title={t("other.page_title")} description={t("other.subtitle")}>
   <section class="pt-12 pb-8 text-center px-4 max-w-3xl mx-auto">
     <span class="inline-block py-1 px-3 rounded-full bg-brand-green/10 text-brand-green text-sm font-bold mb-4 tracking-wide">
       {t("other.badge")}
@@ -27,9 +27,9 @@ const t = useTranslations(lang);
         </div>
 
         <div class="flex-grow">
-          <h3 class="text-2xl font-serif font-bold text-brand-green mb-2">
+          <h2 class="text-2xl font-serif font-bold text-brand-green mb-2">
             {t("other.fashion.title")}
-          </h3>
+          </h2>
           <p class="text-sm font-bold text-dark-green/50 mb-4 uppercase tracking-wide">
             {t("other.fashion.authors")}
           </p>
@@ -56,9 +56,9 @@ const t = useTranslations(lang);
 
         <div class="flex-grow">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-2xl font-serif font-bold text-brand-green">
+            <h2 class="text-2xl font-serif font-bold text-brand-green">
               {t("other.klima.title")}
-            </h3>
+            </h2>
             <span class="bg-brand-green text-white text-[10px] font-bold uppercase px-3 py-1 rounded-full animate-pulse">
               {t("other.klima.badge")}
             </span>

@@ -2,7 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import SectionBadge from "../../components/SectionBadge.astro";
 
-const updatedAt = "4 July 2026";
+const updatedAt = "25 December 2026";
 ---
 
 <Layout
@@ -125,9 +125,8 @@ const updatedAt = "4 July 2026";
               The map is loaded only after you click the map loading button;
               until then, we do not connect to uMap/OpenStreetMap France. The
               map provider receives technical browser data and may set a
-              technical cookie needed to operate the service. If the map asks
-              for geolocation, the permission is controlled by your browser;
-              Telperion does not receive your location.
+              technical cookie needed to operate the service. The map cannot
+              access your location.
             </p>
           </div>
         </div>
@@ -155,12 +154,6 @@ const updatedAt = "4 July 2026";
           <li>
             Sentry is configured for technical error reporting without Session
             Replay and without marketing or profiling use.
-          </li>
-          <li>
-            The website uses <code>sessionStorage</code> to remember that you
-            closed an event popup during the current session. If your browser
-            already contains an older <code>zvoleny-jazyk</code> value, the form
-            may read it only to prefill the inquiry language.
           </li>
         </ul>
       </section>

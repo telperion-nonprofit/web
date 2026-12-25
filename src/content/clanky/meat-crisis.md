@@ -1,9 +1,10 @@
 ---
 title: Meat crisis
-description: Meat is one of the biggest problems humanity is facing these days. Read, how its consumation harms our planet ant what alternatives we have, such as cultured meat.
+description: Meat is one of the biggest problems of our time. Read how eating it harms our planet and what the alternatives are, such as cultured meat.
 pubDate: 2024-05-23
 author: Telperion
 lang: en
+translationOf: masova-krize
 ---
 
 Meat is one of the biggest problems humanity is facing these days. Every schnitzel, thigh, fish or any other type of meat we eat is responsible for death of a living animal. In order to produce enough meat for acceptable price, livestock are squeezed side by side so they can barely turn around. Animals are stressed out and they hurt each other. If anything we do today will be considered disgusting and immoral, it's probably our behaviour towards animals.

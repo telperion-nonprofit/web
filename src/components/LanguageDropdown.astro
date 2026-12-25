@@ -2,35 +2,19 @@
 import { Icon } from "astro-icon/components";
 import {
   getLangFromUrl,
+  languageLink,
   localeNames,
   locales,
-  translatePath,
-  type Locale,
+  type PageVersions,
 } from "../i18n";
 
 interface Props {
+  versions: PageVersions;
   mobile?: boolean;
 }
 
-const { mobile = false } = Astro.props;
-
-// Strip trailing slash except for root paths
-let currentPath = Astro.url.pathname;
-if (
-  currentPath !== "/" &&
-  currentPath !== "/en/" &&
-  currentPath.endsWith("/")
-) {
-  currentPath = currentPath.slice(0, -1);
-}
-
+const { versions, mobile = false } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
-const isStatusPath = /^\/(en\/)?(404|500)\/?$/.test(currentPath);
-
-// Status pages have no counterpart, so they link to each locale's home page.
-const statusHomes: Record<Locale, string> = { cs: "/", en: "/en/" };
-const hrefFor = (target: Locale) =>
-  isStatusPath ? statusHomes[target] : translatePath(currentPath, target);
 ---
 
 <div
@@ -69,7 +53,8 @@ const hrefFor = (target: Locale) =>
     <div class="p-2 flex flex-col gap-1">
       {locales.map((locale) => (
         <a
-          href={hrefFor(locale)}
+          href={languageLink(Astro.url.pathname, versions, locale)}
+          hreflang={locale}
           class="lang-option flex w-full items-center px-4 py-2.5 text-sm text-dark-green font-medium hover:bg-brand-green/10 hover:text-brand-green rounded-xl transition-all duration-200"
           role="menuitem"
         >

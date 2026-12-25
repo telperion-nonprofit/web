@@ -6,7 +6,7 @@
 export const cs = {
   // Shared <head> metadata
   "meta.description":
-    "Mladí učí o klimatu. Vzdělávací programy pro školy a veřejnost.",
+    "Vzdělávací programy o klimatu pro školy, veřejnost a firmy po celé České republice. Učíme jako vrstevníci: hrou, diskuzí a s ověřenými fakty.",
 
   // Navigation
   "nav.articles": "Články",
@@ -14,6 +14,7 @@ export const cs = {
   "nav.button.donate": "Přispět",
   "nav.contact": "Kontakt",
   "nav.home": "Domů",
+  "nav.menu": "Otevřít menu",
   "nav.podcast": "Podcast",
   "nav.programs": "Programy",
   "nav.programs_other": "Další programy",
@@ -44,7 +45,7 @@ export const cs = {
   "modal.program.placeholder": "Zvolte program",
   "modal.program.skautska_vikendovka": "Skautská klima víkendovka",
   "modal.program.slow_fast_fashion": "Program Slow vs. Fast fashion",
-  "modal.title": "Napiště nám",
+  "modal.title": "Napište nám",
   "modal.close": "Zavřít",
 
   // Donation modal
@@ -54,7 +55,6 @@ export const cs = {
   "donation_modal.copy_account": "Zkopírovat číslo účtu",
   "donation_modal.description":
     "Vaše podpora nám pomáhá dál vzdělávat o klimatu. Děkujeme!",
-  "donation_modal.iban": "CZ9620100000002102801318",
   "donation_modal.qr_msg": "Dar - Telperion",
   "donation_modal.title": "Podpořte nás",
   "donation_modal.transparent_account_link": "Zobrazit transparentní účet",
@@ -63,10 +63,9 @@ export const cs = {
   "lightbox.label": "Zvětšená fotografie",
 
   // Home page
-  "home.page_title": "Domů",
+  "home.page_title": "Mladí učí o klimatu",
   "home.hero.badge": "Staň se lídrem klima hnutí v Česku!",
   "home.hero.button_programs": "Programy pro školy",
-  "home.hero.button_team": "Náš tým",
   "home.hero.description":
     "Informujeme o tématech spojených s životním prostředím. Vzděláváme a přibližujeme udržitelný způsob života mladé generaci.",
   "home.hero.title_highlight": "klimatu",
@@ -84,6 +83,8 @@ export const cs = {
   "home.map.title_main": "Kde všude už jsme",
   "home.map.iframe_title": "Mapa Telperionu - Kde působíme",
   "home.gallery.jakub_alt": "Jakub při prezentaci",
+  "home.gallery.teamwork_alt":
+    "Lektor s účastníky nad kartami Klimatické mozaiky",
   "home.features.card1.text":
     "Jsme studenti, stejně jako naše publikum. Nepoučujeme z pozice autority, ale diskutujeme jako vrstevníci. Odbouráváme bariéry a trému.",
   "home.features.card1.title": "Rovnocenný přístup",
@@ -112,28 +113,6 @@ export const cs = {
   "home.reviews.title_highlight": "říkají ostatní?",
   "home.reviews.subtitle":
     "Zpětná vazba od účastníků a partnerů našich programů je pro nás důležitá.",
-  "home.fresk_modal.title": "Workshop Klimatická mozaika",
-  "home.fresk_modal.date": "9. dubna 2026",
-  "home.fresk_modal.time": "15:00 - 19:00",
-  "home.fresk_modal.location": "Kumst, Brno",
-  "home.fresk_modal.price": "Vstup zdarma",
-  "home.fresk_modal.p1_strong":
-    "Největší Klimatická mozaika v Česku je zpět a po roce jedeme do Brna.",
-  "home.fresk_modal.p1_rest":
-    "Staň se součástí této akce, nauč se něco nového a poznej lidi se stejnými zájmy!",
-  "home.fresk_modal.p2": "Můžeš se těšit na:",
-  "home.fresk_modal.li1":
-    "Workshop Klimatická mozaika postavený na vědecky podložených datech IPCC",
-  "home.fresk_modal.li2":
-    "Týmovou spolupráci s 42 kartami odhalujícími příčiny a následky změny klimatu",
-  "home.fresk_modal.li3":
-    "Inspiraci jak se zapojit do řešení a setkání s lidmi s podobným smýšlením",
-  "home.fresk_modal.li4": "Expertízu odborníků a drobné občerstvení",
-  "home.fresk_modal.p3_strong": "S sebou nic nepotřebujete",
-  "home.fresk_modal.p3_rest":
-    ", pouze chuť se zapojit. Workshop je zdarma a účastníci obdrží certifikát o absolvování Climate Fresk. Zbývá 11 volných míst!",
-  "home.fresk_modal.btn_register": "Registrovat se",
-  "home.fresk_modal.btn_close": "Zavřít",
 
   // Programs: for schools
   "schools.badge": "Pro základní a střední školy",
@@ -161,7 +140,7 @@ export const cs = {
   "schools.other_formats.fresk.duration": "120 minut",
   "schools.other_formats.fresk.ideal": "Ideální na 3 vyuč. hodiny",
   "schools.other_formats.fresk.title": "Klimatická mozaika Junior",
-  "schools.page_title": "Pro školy",
+  "schools.page_title": "Programy o klimatu pro školy",
   "schools.realizations.1": "Gymnázium Přírodní škola, Praha",
   "schools.realizations.2": "BIGY, České Budějovice",
   "schools.realizations.3": "Škola Sv. Augustina, Praha",
@@ -193,7 +172,7 @@ export const cs = {
   "public.fresk.tag_capacity": "Dle domluvy",
   "public.fresk.tag_duration": "3 hodiny",
   "public.fresk.title": "Klimatická mozaika pro veřejnost a firmy",
-  "public.page_title": "Pro veřejnost a firmy",
+  "public.page_title": "Programy o klimatu pro veřejnost a firmy",
   "public.scouts.desc_p1":
     "Podobně jako Klimatické dny jdeme od obecných znalostí až po konkrétní řešení úměrně věku účastníků.",
   "public.scouts.desc_p2_scouts": "Se skauty a skautkami",
@@ -229,7 +208,7 @@ export const cs = {
     "Martin momentálně připravuje zcela nový formát. Rychlý, úderný a nabitý informacemi.",
   "other.klima.status": "Máte se brzy na co těšit!",
   "other.klima.title": "Program: Klima v Kostce",
-  "other.page_title": "Další programy",
+  "other.page_title": "Další programy o klimatu",
   "other.subtitle":
     "Neustále vyvíjíme nové formáty a učíme se. Zde najdete programy, které momentálně připravujeme nebo rozjíždíme.",
   "other.title_highlight": "programy",
@@ -250,7 +229,7 @@ export const cs = {
   "podcast.platform.youtube": "YouTube",
 
   // Articles
-  "articles.page_title": "Články a novinky",
+  "articles.page_title": "Články o klimatu",
   "articles.badge": "Náš blog",
   "articles.title_main": "Články a",
   "articles.title_highlight": "zamyšlení",

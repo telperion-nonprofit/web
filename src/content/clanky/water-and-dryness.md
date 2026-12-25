@@ -4,6 +4,7 @@ description: We’re losing water and wasting it. Why, how, and how can we fix i
 pubDate: 2024-05-29
 author: Telperion
 lang: en
+translationOf: voda-a-sucho
 ---
 
 Water, liquid enabling us to live on our planet. No life could ever come into being.

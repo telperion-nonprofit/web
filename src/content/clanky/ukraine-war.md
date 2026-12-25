@@ -4,6 +4,7 @@ description: The war in Ukraine is not only a humanitarian tragedy, but also an 
 pubDate: 2024-05-27
 author: Telperion
 lang: en
+translationOf: valka-na-ukrajine
 ---
 
 War in Ukraine is undeniably a terrible humanitarian tragedy. Another tragedy is taking place in the background, just as scary to say the least. It's the ecological tragedy...

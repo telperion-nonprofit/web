@@ -13,7 +13,9 @@ name: Claude fix for Dependabot
 # - npm updates only. The Claude GitHub App cannot write workflow files, so it
 #   could not fix a GitHub Actions bump anyway.
 # - Like any job that installs the update, this one runs the new dependency's
-#   code — here with a repository write token and the Claude token present.
+#   code — here with a repository write token and the Claude token present. So
+#   the `if` below accepts only a branch of this repository, never of a fork,
+#   and dependabot.yml lets a release age for a week first.
 on:
   workflow_run:
     workflows: [CI]
@@ -30,6 +32,7 @@ jobs:
     name: Fix CI with Claude
     if: |
       github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
       github.event.workflow_run.actor.login == 'dependabot[bot]' &&
       github.event.workflow_run.pull_requests[0] &&
       startsWith(github.event.workflow_run.head_branch, 'dependabot/npm_and_yarn/')
@@ -43,11 +46,18 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_branch }}
+          fetch-depth: 0 # to find where the branch left main
 
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
+
+      # `npm run test:look` compares the update with it.
+      - name: Take the site before the update
+        run: |
+          git worktree add ../before "$(git merge-base origin/main HEAD)"
+          npm ci --prefix ../before
 
       - name: Save the failed CI log
         env:
@@ -72,13 +82,13 @@ jobs:
 
             - Failed run: ${{ github.event.workflow_run.html_url }}
             - Log of the failed steps: ${{ runner.temp }}/ci-failure.log. It is long, so search it rather than reading it whole.
-            - What CI runs: .github/workflows/ci.yml. Follow docs/AI_INSTRUCTIONS.md.
+            - What CI runs: .github/workflows/ci.yml. Follow AGENTS.md.
 
-            1. Reproduce: `npm ci`, then the npm script(s) that failed. For a failed E2E project, install only its browser (`npx playwright install --with-deps <browser>`) and run `npx playwright test --project="<project>"`.
+            1. Reproduce: `npm ci`, then the npm script(s) that failed. For a failed E2E project, install only its browser (`npx playwright install --with-deps <browser>`) and run `npx playwright test --project="<project>"`. If the site no longer looks the same, install chromium and run `npm run test:look`: ../before holds the site before the update, and test-results/ gets a picture of each difference.
             2. Adapt the code, config or tests to the new version, using the package's changelog or migration guide. If the new version needs companion packages bumped too, update them with npm so package-lock.json stays consistent.
             3. Re-run everything that failed, plus `npm run format:check`, until it passes.
             4. Commit (`fix(deps): adapt to <package> <version>`) and `git push origin HEAD`. Never force-push.
 
-            Never revert or pin back the update, add `overrides`, use `--force` or `--legacy-peer-deps`, skip or delete tests, loosen lint or type rules, or edit anything under .github/.
+            Never revert or pin back the update, add `overrides`, use `--force` or `--legacy-peer-deps`, skip or delete tests, loosen lint or type rules, change how the site looks, or edit anything under .github/.
 
             If it cannot be done cleanly (for example, a peer dependency does not support the new version yet), push nothing. Run `gh pr comment ${{ github.event.workflow_run.pull_requests[0].number }} --body "..."` saying what blocks the update and what would unblock it, then stop.

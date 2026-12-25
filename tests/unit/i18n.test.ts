@@ -5,6 +5,8 @@ import { en } from "../../src/i18n/en.ts";
 import {
   getLangFromUrl,
   isLocale,
+  languageLink,
+  pageVersions,
   useTranslations,
 } from "../../src/i18n/index.ts";
 
@@ -68,4 +70,29 @@ test("dictionary values are non-empty and carry no stray whitespace", () => {
       assert.strictEqual(value, value.trim(), `${name}: ${key} is not trimmed`);
     }
   }
+});
+
+test("pageVersions gives the address of a page in each language", () => {
+  const contacts = { cs: "/kontakty", en: "/en/contacts" };
+  assert.deepStrictEqual(pageVersions("/kontakty"), contacts);
+  assert.deepStrictEqual(pageVersions("/en/contacts"), contacts);
+  assert.deepStrictEqual(pageVersions("/"), { cs: "/", en: "/en" });
+});
+
+test("languageLink leads to the translation", () => {
+  const versions = {
+    cs: "/clanky/voda-a-sucho",
+    en: "/en/articles/water-and-dryness",
+  };
+  assert.strictEqual(languageLink(versions.cs, versions, "en"), versions.en);
+  assert.strictEqual(languageLink(versions.en, versions, "cs"), versions.cs);
+});
+
+test("languageLink leads one level up from a page without a translation", () => {
+  assert.strictEqual(
+    languageLink("/clanky/jen-cesky", { cs: "/clanky/jen-cesky" }, "en"),
+    "/en/articles",
+  );
+  assert.strictEqual(languageLink("/404", {}, "en"), "/en");
+  assert.strictEqual(languageLink("/404", {}, "cs"), "/");
 });

@@ -1,9 +1,10 @@
 ---
 title: Energy sector and renewable sources
-description: How to generate electricity gently, economically ant effectively? Read, how the humanity creates energy, how it damages our planet, and what are the alternatives.
+description: How can we generate energy cleanly, cheaply and efficiently? Read how humanity produces energy, how it harms the planet and what better alternatives there are.
 pubDate: 2024-05-21
 author: Telperion
 lang: en
+translationOf: energetika
 ---
 
 Energy - a way to use forces other that our on physical. Usually, we chose a way that damages our planet. How do we damage it? How to create energy gently, economically and efectivelly? That, and much more, you will find out below.

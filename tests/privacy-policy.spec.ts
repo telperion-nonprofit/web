@@ -1,12 +1,6 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Privacy policy", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => {
-      window.sessionStorage.setItem("climateFreskModalSeen", "true");
-    });
-  });
-
   test("shows Czech privacy policy and footer link", async ({ page }) => {
     await page.goto("/");
 

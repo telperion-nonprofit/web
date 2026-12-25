@@ -1,12 +1,6 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Multi-Page Navigation", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => {
-      window.sessionStorage.setItem("climateFreskModalSeen", "true");
-    });
-  });
-
   test("should navigate from home to programs via navbar dropdown", async ({
     page,
     browserName,
@@ -38,7 +32,7 @@ test.describe("Multi-Page Navigation", () => {
     test.skip(isMobile === true, "Desktop navigation is not visible on mobile");
     // Start at home
     await page.goto("/");
-    await expect(page).toHaveTitle(/Domů \| Telperion/);
+    await expect(page).toHaveTitle("Telperion | Mladí učí o klimatu");
 
     // Go to contacts
     const contactLink = page
@@ -50,7 +44,7 @@ test.describe("Multi-Page Navigation", () => {
 
     // Use browser back button
     await page.goBack();
-    await expect(page).toHaveTitle(/Domů \| Telperion/);
+    await expect(page).toHaveTitle("Telperion | Mladí učí o klimatu");
   });
 
   test("should navigate to 404 page for invalid URLs", async ({ page }) => {
