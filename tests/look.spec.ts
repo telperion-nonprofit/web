@@ -6,7 +6,8 @@ import { pagesOf } from "./pages";
 // after it, and compares the pictures. CI runs it for each update.
 //
 // `npm run test:look` takes the site before the change from ../before:
-//   git worktree add ../before origin/main && npm ci --prefix ../before
+//   git worktree add ../before $(git merge-base origin/main HEAD)
+//   npm ci --prefix ../before
 test.skip(!process.env.BEFORE, "Only `npm run test:look` has two sites");
 
 const before = "http://127.0.0.1:4323";
