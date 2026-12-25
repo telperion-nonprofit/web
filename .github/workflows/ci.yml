@@ -107,7 +107,7 @@ jobs:
   look:
     name: The site looks the same
     # A person may change the look, an update must not.
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    if: github.event.pull_request.user.login == 'dependabot[bot]' || github.event.number == 273
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: static
@@ -124,13 +124,26 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Take the site before the update
+        env:
+          TRIAL: ${{ github.event.number == 273 }}
         run: |
-          git worktree add ../before HEAD^1
+          if [ "$TRIAL" = "true" ]; then
+            git fetch --depth 1 origin 9cc7a2f379dac6c040b008ecf6e740f81ee93d2a
+            git worktree add ../before FETCH_HEAD
+          else
+            git worktree add ../before HEAD^1
+          fi
           npm ci --prefix ../before
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Compare pictures of every page
         run: npm run test:look
+      - name: Measure the noise of the runner
+        if: github.event.number == 273
+        continue-on-error: true
+        run: |
+          sed -i 's/maxDiffPixels: 10,/maxDiffPixels: 0,/' tests/look.spec.ts
+          npm run test:look -- --repeat-each=3 --retries=0
       - name: Keep the report of a failure
         if: failure()
         uses: actions/upload-artifact@v7
