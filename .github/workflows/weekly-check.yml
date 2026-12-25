@@ -1,0 +1,117 @@
+name: Weekly check
+
+# Looks after the repository when nobody does, and keeps one issue about what
+# needs a person. No issue means that everything works. It finds what no pull
+# request shows:
+#
+# - GitHub starts no workflow after a merge by auto-merge, so CI never sees
+#   main. Two updates that pass alone can break each other.
+# - Updates and security alerts can get stuck. In December 2026 auto-merge
+#   stood still for three weeks and nobody knew.
+# - Vercel can fail to deploy main. The site then stays at the old version.
+on:
+  schedule:
+    # Wednesday morning: the updates of Monday have had time to merge.
+    - cron: "41 4 * * 3"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ci:
+    name: CI on main
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+
+  report:
+    name: Report what needs a person
+    needs: ci
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      deployments: read
+      issues: write
+      pull-requests: read
+      security-events: read # the alerts of CodeQL
+      vulnerability-alerts: read # the alerts of Dependabot
+    steps:
+      - name: Look for problems
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          CI_RESULT: ${{ needs.ci.result }}
+          CI_RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          # Give the automation two days before a problem counts.
+          since="$(date -u -d '2 days ago' +%FT%TZ)"
+          export since
+
+          section() {
+            if [ -n "$2" ]; then printf '## %s\n\n%s\n\n' "$1" "$2"; fi
+          }
+
+          if [ "$CI_RESULT" != "success" ]; then
+            section "CI fails on main" "- $CI_RUN" >> report.md
+          fi
+
+          main="$(gh api "repos/$REPO/commits/main" --jq .sha)"
+          deployment="$(gh api "repos/$REPO/deployments?environment=Production&sha=$main" --jq '.[0].id // empty')"
+          state="missing"
+          if [ -n "$deployment" ]; then
+            state="$(gh api "repos/$REPO/deployments/$deployment/statuses" --jq '.[0].state // "pending"')"
+          fi
+          case "$state" in
+            missing | failure | error)
+              section "The site does not run the newest version" "- Vercel deployment of $main: $state" >> report.md
+              ;;
+          esac
+
+          pulls="$(gh api "repos/$REPO/pulls?state=open&per_page=100" --jq '
+            .[] | select(.user.login == "dependabot[bot]" and .created_at < env.since)
+            | "- #\(.number) \(.title)"')"
+          section "Updates that did not merge" "$pulls" >> report.md
+
+          alerts="$(gh api "repos/$REPO/dependabot/alerts?state=open&per_page=100" --jq '
+            [.[] | select(.created_at < env.since)] | group_by(.dependency.package.name)[]
+            | "- \(.[0].dependency.package.name): \(length)× (\([.[].security_advisory.severity] | unique | join(", ")))"')"
+          section "Dependencies with a known vulnerability" "$alerts" >> report.md
+
+          findings="$(gh api "repos/$REPO/code-scanning/alerts?state=open&per_page=100" --jq '
+            .[] | select(.created_at < env.since)
+            | "- \(.rule.description) (\(.most_recent_instance.location.path))"')"
+          section "Findings of CodeQL in the code" "$findings" >> report.md
+
+          cat report.md | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUES: repos/${{ github.repository }}/issues
+          TITLE: The weekly check found something
+          # GitHub sends an e-mail to the person who gets the issue: the one
+          # who last changed the schedule above or who started this run.
+          ASSIGNEE: ${{ github.actor }}
+        run: |
+          set -euo pipefail
+          issue="$(gh api "$ISSUES?state=open&creator=github-actions%5Bbot%5D&per_page=100" \
+            --jq '[.[] | select(.title == env.TITLE)][0].number // empty')"
+
+          if [ ! -s report.md ]; then
+            if [ -n "$issue" ]; then
+              gh api "$ISSUES/$issue/comments" --silent -f body="Everything works again."
+              gh api "$ISSUES/$issue" --silent -X PATCH -f state=closed
+            fi
+            exit 0
+          fi
+
+          echo "This issue closes itself when the check finds nothing on a Wednesday." >> report.md
+          if [ -z "$issue" ]; then
+            gh api "$ISSUES" --silent -f title="$TITLE" -F body=@report.md -f "assignees[]=$ASSIGNEE"
+          elif [ "$(gh api "$ISSUES/$issue" --jq .body)" != "$(cat report.md)" ]; then
+            gh api "$ISSUES/$issue" --silent -X PATCH -F body=@report.md
+            gh api "$ISSUES/$issue/comments" --silent -f body="The list has changed."
+          fi

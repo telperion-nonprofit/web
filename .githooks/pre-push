@@ -1,6 +1,0 @@
-#!/bin/sh
-
-echo "Running formatting and tests before push..."
-npm run format:check
-npm run lint
-npm run test

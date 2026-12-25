@@ -7,13 +7,17 @@ updates:
       day: "monday"
       time: "05:00"
       timezone: "Europe/Prague"
+    # These updates merge without a person. A broken or malicious release is
+    # usually found and withdrawn within days, so let each one age for a week.
+    # Security updates do not wait.
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 10
     labels:
       - "dependencies"
     commit-message:
-      prefix: "build(deps)"
-      prefix-development: "build(deps-dev)"
-      include: "scope"
+      prefix: "build"
+      include: "scope" # build(deps) or build(deps-dev)
     ignore:
       # TypeScript 7 is the native (Go) compiler and no longer ships the JS
       # compiler API that `astro check` (@astrojs/check) and typescript-eslint
@@ -36,10 +40,10 @@ updates:
         update-types:
           - "minor"
           - "patch"
-      # `dependency-type` only ever matches direct dependencies, so without
-      # this catch-all every transitive bump — which is most of what security
-      # updates touch — arrived as its own pull request.
-      transitive-minor-patch:
+      # A group covers only the weekly updates unless it says otherwise. Most
+      # security updates touch packages that our packages bring along.
+      security-minor-patch:
+        applies-to: "security-updates"
         patterns:
           - "*"
         update-types:
@@ -48,6 +52,10 @@ updates:
       # Majors stay ungrouped, one PR each, so a breaking update that Claude
       # has to fix (claude-fix-dependabot.yml) does not hold back the rest.
 
+  # The workflows follow the major version of each action (`@v7`), so a pull
+  # request comes only with a new major. Auto-merge cannot land it: the token of
+  # a workflow may not change workflow files. The weekly check then opens an
+  # issue, and a person merges the pull request with one click.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -55,13 +63,15 @@ updates:
       day: "monday"
       time: "05:00"
       timezone: "Europe/Prague"
+    cooldown:
+      default-days: 7
     labels:
       - "dependencies"
       - "github-actions"
     commit-message:
-      prefix: "build(deps)"
+      prefix: "build"
+      include: "scope"
     groups:
       github-actions:
-        update-types:
-          - "minor"
-          - "patch"
+        patterns:
+          - "*"

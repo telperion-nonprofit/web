@@ -1,29 +1,30 @@
 name: Dependabot auto-merge
 
-# Runs with the base repository's token (pull_request_target) so it can enable
-# auto-merge. It deliberately never checks out or executes the pull request's
-# code — its only step talks to the GitHub API.
+# Queues every Dependabot pull request for a merge, majors included. GitHub
+# merges it once the required check `CI` passes, so a red CI still blocks the
+# update; claude-fix-dependabot.yml then tries to turn it green.
 #
-# Every Dependabot pull request gets auto-merge queued, majors included.
-# GitHub performs the merge only once the required `CI` check passes, so a red
-# CI still blocks the update; claude-fix-dependabot.yml then tries to turn it
-# green.
-on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
+# The trigger must stay `pull_request`. Since December 2026 GitHub blocks
+# `pull_request_target` in public repositories by default: the job never
+# starts, and nothing but a "startup failure" in the Actions tab says so. In a
+# run that Dependabot starts, the token is read-only unless the job asks for
+# more. No step checks out or runs the code of the pull request.
+on: pull_request
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 jobs:
   auto-merge:
     name: Enable auto-merge
-    runs-on: ubuntu-latest
     if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # the merge writes to main
+      pull-requests: write # turns on auto-merge
     steps:
       - name: Enable auto-merge
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           PR_URL: ${{ github.event.pull_request.html_url }}
         run: gh pr merge --auto --squash "$PR_URL"
